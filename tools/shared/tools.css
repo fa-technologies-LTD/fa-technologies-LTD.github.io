@@ -162,3 +162,15 @@ button { cursor: pointer; background: none; border: 0; -webkit-tap-highlight-col
   .t-card { padding: 16px; border-radius: 20px; }
   .t-seg button { font-size: 13px; }
 }
+
+/* "From FastAccs" card: one quiet, relevant suggestion under each tool */
+.t-plug { position: relative; z-index: 1; margin-top: 16px; padding: 20px; border-radius: var(--radius); border: 1px solid rgba(199, 255, 31, 0.28); background: linear-gradient(135deg, rgba(19, 216, 121, 0.14), rgba(199, 255, 31, 0.06)), var(--panel); display: grid; gap: 14px; align-items: center; }
+@media (min-width: 760px) { .t-plug { grid-template-columns: minmax(0, 1fr) auto; padding: 22px 24px; } }
+.t-plug-kicker { color: var(--lime); font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+.t-plug h2 { font-size: 21px; font-weight: 900; line-height: 1.2; margin-top: 4px; }
+.t-plug p { color: var(--muted); margin-top: 4px; font-size: 15px; }
+.t-plug-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-plug-links .t-btn { min-height: 46px; }
+.t-nudge { display: block; margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: rgba(19, 216, 121, 0.1); border: 1px solid rgba(19, 216, 121, 0.25); color: var(--text); font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.t-nudge:hover { border-color: var(--green); }
+.t-nudge span { color: var(--green); }

@@ -123,6 +123,7 @@
           </div>
           <p class="t-dim" style="margin-top:14px" id="workings"></p>
           <p class="t-dim" style="margin-top:8px" id="beyond" hidden>That's more interactions than followers: your posts are reaching people who don't follow you yet.</p>
+          <a class="t-nudge" id="nudge" href="https://smm.fastaccs.com/services?utm_source=fastaccs_tools&amp;utm_medium=tool&amp;utm_campaign=engagement-rate"></a>
           <div class="er-share">
             <button type="button" class="t-btn" id="copy-result">Copy my result</button>
             <button type="button" class="t-btn t-btn--ghost" id="copy-link">Copy link</button>
@@ -131,6 +132,15 @@
         <p class="t-muted" style="margin-top:12px" id="result-empty">Type your followers and likes. Your rate shows up here as you type.</p>
       </section>
     </div>
+
+    <section class="t-plug" aria-label="From FastAccs">
+      <div>
+        <p class="t-plug-kicker">From FastAccs</p>
+        <h2>Want more people to see your posts?</h2>
+        <p>Add likes, views and followers on Instagram, TikTok, X and more. Paste your link, pay, and track delivery.</p>
+      </div>
+      <div class="t-plug-links"><a class="t-btn" href="https://smm.fastaccs.com/services?utm_source=fastaccs_tools&amp;utm_medium=tool&amp;utm_campaign=engagement-rate">See boosting</a><a class="t-btn t-btn--ghost" href="https://smm.fastaccs.com/platforms?utm_source=fastaccs_tools&amp;utm_medium=tool&amp;utm_campaign=engagement-rate">Browse accounts</a></div>
+    </section>
 
     <section class="t-section t-prose">
       <h2 class="t-h2">Average engagement rate by platform</h2>
@@ -296,6 +306,9 @@
       $('marker').style.setProperty('--tone', RATING[key][1]);
       $('workings').textContent = whole(interactions) + ' interactions per post ÷ ' + whole(followers) + ' followers × 100';
       $('beyond').hidden = !(interactions > followers);
+      var nudge = $('nudge');
+      nudge.href = 'https://smm.fastaccs.com/services/' + state.platform + '?utm_source=fastaccs_tools&utm_medium=tool&utm_campaign=engagement-rate';
+      nudge.innerHTML = (key === 'low' || key === 'average') ? 'Want more reach? <span>Add likes and views to your next post \u2192</span>' : 'Great engagement. <span>Grow your followers to match \u2192</span>';
       $('result-body').hidden = false; $('result-empty').hidden = true;
       peek();
       syncUrl(followers, f);
