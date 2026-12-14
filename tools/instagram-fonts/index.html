@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Fonts: Copy &amp; Paste Fancy Text Generator | FastAccs</title>
+  <meta name="description" content="Free Instagram fonts generator. Type once and copy bold, italic, cursive, bubble and other fancy text styles for your Instagram, TikTok and X bio, captions and name.">
+  <link rel="canonical" href="https://fastaccs.com/tools/instagram-fonts/">
+  <meta name="theme-color" content="#07090C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FastAccs">
+  <meta property="og:url" content="https://fastaccs.com/tools/instagram-fonts/">
+  <meta property="og:title" content="Instagram Fonts: copy & paste fancy text">
+  <meta property="og:description" content="Type once, tap to copy 𝐛𝐨𝐥𝐝, 𝓬𝓾𝓻𝓼𝓲𝓿𝓮, ⓑⓤⓑⓑⓛⓔ and more for your bio and captions.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/shared/tools.css">
+  <style>
+    .fx-input { position: sticky; top: 64px; z-index: 20; margin-top: 20px; padding: 12px; border: 1px solid var(--border); border-radius: 20px; background: rgba(11, 15, 18, 0.96); backdrop-filter: blur(8px); }
+    .fx-input .t-textarea { min-height: 52px; font-size: 18px; }
+    .fx-bar { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .fx-bar::-webkit-scrollbar { display: none; }
+    .fx-chip { flex: none; white-space: nowrap; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border-2); color: var(--text-muted); font-weight: 600; font-size: 13.5px; }
+    .fx-chip[aria-pressed='true'] { background: var(--green-600); border-color: transparent; color: var(--ink); }
+    .fx-list { display: grid; gap: 8px; margin-top: 14px; }
+    @media (min-width: 760px) { .fx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .fx-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-1); text-align: left; min-width: 0; }
+    .fx-item:hover { border-color: var(--border-2); }
+    .fx-item:active { transform: scale(0.99); }
+    .fx-text { flex: 1; min-width: 0; font-size: 19px; line-height: 1.35; overflow-wrap: anywhere; }
+    .fx-name { display: block; color: var(--text-dim); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 3px; font-family: var(--body); }
+    .fx-copy { flex: none; font-family: var(--head); font-weight: 800; font-size: 13px; color: var(--green); padding: 6px 10px; border-radius: 10px; background: rgba(5, 212, 113, 0.1); }
+    .fx-item.is-copied .fx-copy { background: var(--green-600); color: var(--ink); }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"Instagram Fonts Generator","url":"https://fastaccs.com/tools/instagram-fonts/","applicationCategory":"DesignApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"FastAccs","url":"https://fastaccs.com/"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAccs","item":"https://fastaccs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://fastaccs.com/tools/"},{"@type":"ListItem","position":3,"name":"Instagram Fonts","item":"https://fastaccs.com/tools/instagram-fonts/"}]}
+  ]}
+  </script>
+  <script src="/assets/fa-ga4.js" defer></script>
+</head>
+<body>
+  <header class="t-top">
+    <a class="t-brand" href="/">FAST <b>ACCOUNTS</b></a>
+    <nav aria-label="Main"><a href="/tools/" aria-current="page">Tools</a></nav>
+  </header>
+
+  <main class="t-page">
+    <p class="t-crumbs"><a href="/">FastAccs</a> / <a href="/tools/">Tools</a> / Instagram fonts</p>
+    <p class="t-eyebrow">Free tool</p>
+    <h1 class="t-title">Instagram Fonts</h1>
+    <p class="t-lede">Type once, then tap any style to copy it. Paste into your Instagram, TikTok or X bio, captions and name.</p>
+
+    <div class="fx-input">
+      <label class="sr-only" for="text">Your text</label>
+      <textarea class="t-textarea" id="text" rows="1" placeholder="Type your text here" autocomplete="off" spellcheck="false"></textarea>
+      <div class="fx-bar" role="group" aria-label="Show styles">
+        <button type="button" class="fx-chip" data-group="all" aria-pressed="true">All</button>
+        <button type="button" class="fx-chip" data-group="bold" aria-pressed="false">Bold</button>
+        <button type="button" class="fx-chip" data-group="cursive" aria-pressed="false">Cursive</button>
+        <button type="button" class="fx-chip" data-group="fun" aria-pressed="false">Bubbles &amp; boxes</button>
+        <button type="button" class="fx-chip" data-group="classic" aria-pressed="false">Classic</button>
+      </div>
+    </div>
+
+    <div class="fx-list" id="list" aria-live="polite"></div>
+
+    <section class="t-section t-prose">
+      <h2 class="t-h2">How to use fancy fonts on Instagram</h2>
+      <ol>
+        <li>Type your text in the box at the top.</li>
+        <li>Tap the style you like. It's copied straight away.</li>
+        <li>Open Instagram, go to <strong>Edit profile</strong> (or a caption) and paste.</li>
+      </ol>
+      <p>These aren't real fonts: they're special letters (Unicode) that every app can show, so they work in bios, captions, comments, names and on TikTok, X, Facebook and WhatsApp too.</p>
+
+      <h2 class="t-h2">Good to know</h2>
+      <ul>
+        <li><strong>Use them for a word or two</strong>, like your name or a heading. Long blocks are hard to read.</li>
+        <li><strong>Screen readers and search can't read most styles</strong>, so keep important words (like what you do) in normal text.</li>
+        <li><strong>A few styles may show as boxes</strong> on very old phones. Bold and italic are the safest.</li>
+      </ul>
+
+      <h2 class="t-h2">Questions</h2>
+      <dl class="t-faq">
+        <div><dt>Are these fonts free?</dt><dd>Yes. Copy as many as you like, no sign-up.</dd></div>
+        <div><dt>Will Instagram block fancy text?</dt><dd>No. They're standard Unicode characters that Instagram supports in bios, captions and names.</dd></div>
+        <div><dt>Do you keep what I type?</dt><dd>No. Everything happens on your device. Nothing is sent or stored.</dd></div>
+      </dl>
+
+      <h2 class="t-h2">More free tools</h2>
+      <div class="t-more">
+        <a href="/tools/engagement-rate-calculator/"><b>Engagement Rate</b><span>How your posts compare with the average</span></a>
+        <a href="/tools/character-counter/"><b>Character Counter</b><span>Check posts against each app's limit</span></a>
+        <a href="/tools/follower-growth-calculator/"><b>Follower Growth</b><span>Your growth rate and when you'll hit a goal</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="t-toast" id="toast" role="status"></div>
+  <footer class="t-foot"><span>© FastAccs</span><a href="/tools/">All free tools</a></footer>
+
+  <script>
+  (function () {
+    var cp = String.fromCodePoint;
+    // Mathematical alphanumeric styles: [name, group, upper A start, lower a start, digit 0 start, exceptions]
+    var MATH = [
+      ['Bold', 'bold', 0x1D400, 0x1D41A, 0x1D7CE, {}],
+      ['Bold sans', 'bold', 0x1D5D4, 0x1D5EE, 0x1D7EC, {}],
+      ['Bold italic', 'bold', 0x1D468, 0x1D482, null, {}],
+      ['Bold italic sans', 'bold', 0x1D63C, 0x1D656, null, {}],
+      ['Italic', 'classic', 0x1D434, 0x1D44E, null, { h: 0x210E }],
+      ['Italic sans', 'classic', 0x1D608, 0x1D622, null, {}],
+      ['Sans', 'classic', 0x1D5A0, 0x1D5BA, 0x1D7E2, {}],
+      ['Script', 'cursive', 0x1D49C, 0x1D4B6, null, { B: 0x212C, E: 0x2130, F: 0x2131, H: 0x210B, I: 0x2110, L: 0x2112, M: 0x2133, R: 0x211B, e: 0x212F, g: 0x210A, o: 0x2134 }],
+      ['Bold script', 'cursive', 0x1D4D0, 0x1D4EA, null, {}],
+      ['Gothic', 'fun', 0x1D504, 0x1D51E, null, { C: 0x212D, H: 0x210C, I: 0x2111, R: 0x211C, Z: 0x2128 }],
+      ['Bold gothic', 'fun', 0x1D56C, 0x1D586, null, {}],
+      ['Double-struck', 'fun', 0x1D538, 0x1D552, 0x1D7D8, { C: 0x2102, H: 0x210D, N: 0x2115, P: 0x2119, Q: 0x211A, R: 0x211D, Z: 0x2124 }],
+      ['Typewriter', 'classic', 0x1D670, 0x1D68A, 0x1D7F6, {}]
+    ];
+    function mathStyle(start) {
+      return function (text) {
+        return Array.from(text).map(function (ch) {
+          var c = ch.codePointAt(0);
+          if (start[5][ch]) return cp(start[5][ch]);
+          if (c >= 65 && c <= 90) return cp(start[2] + c - 65);
+          if (c >= 97 && c <= 122) return cp(start[3] + c - 97);
+          if (c >= 48 && c <= 57 && start[4]) return cp(start[4] + c - 48);
+          return ch;
+        }).join('');
+      };
+    }
+    function mapStyle(upper, lower, digits) {
+      return function (text) {
+        return Array.from(text).map(function (ch) {
+          var c = ch.codePointAt(0);
+          if (c >= 65 && c <= 90) return upper(c - 65);
+          if (c >= 97 && c <= 122) return lower(c - 97);
+          if (c >= 48 && c <= 57 && digits) return digits(c - 48);
+          return ch;
+        }).join('');
+      };
+    }
+    var SMALL = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ';
+    var FLIP = { a: 'ɐ', b: 'q', c: 'ɔ', d: 'p', e: 'ǝ', f: 'ɟ', g: 'ƃ', h: 'ɥ', i: 'ᴉ', j: 'ɾ', k: 'ʞ', l: 'l', m: 'ɯ', n: 'u', o: 'o', p: 'd', q: 'b', r: 'ɹ', s: 's', t: 'ʇ', u: 'n', v: 'ʌ', w: 'ʍ', x: 'x', y: 'ʎ', z: 'z', '.': '˙', ',': '\'', '?': '¿', '!': '¡', '\'': ',', '(': ')', ')': '(', '1': 'Ɩ', '2': 'ᄅ', '3': 'Ɛ', '4': 'ㄣ', '5': 'ϛ', '6': '9', '7': 'ㄥ', '8': '8', '9': '6', '0': '0' };
+    var circledDigit = function (d) { return d === 0 ? '⓪' : cp(0x2460 + d - 1); };
+    var STYLES = MATH.map(function (m) { return [m[0], m[1], mathStyle(m)]; }).concat([
+      ['Bubble', 'fun', mapStyle(function (i) { return cp(0x24B6 + i); }, function (i) { return cp(0x24D0 + i); }, circledDigit)],
+      ['Dark bubble', 'fun', mapStyle(function (i) { return cp(0x1F150 + i); }, function (i) { return cp(0x1F150 + i); }, null)],
+      ['Squares', 'fun', mapStyle(function (i) { return cp(0x1F130 + i); }, function (i) { return cp(0x1F130 + i); }, null)],
+      ['Dark squares', 'fun', mapStyle(function (i) { return cp(0x1F170 + i); }, function (i) { return cp(0x1F170 + i); }, null)],
+      ['Small caps', 'classic', function (t) { return Array.from(t).map(function (ch) { var c = ch.toLowerCase().codePointAt(0); return c >= 97 && c <= 122 ? SMALL[c - 97] : ch; }).join(''); }],
+      ['Wide', 'classic', function (t) { return Array.from(t).map(function (ch) { var c = ch.codePointAt(0); return c === 32 ? '　' : c >= 33 && c <= 126 ? cp(0xFF01 + c - 33) : ch; }).join(''); }],
+      ['Spaced out', 'classic', function (t) { return Array.from(t).join(' '); }],
+      ['Strikethrough', 'fun', function (t) { return Array.from(t).map(function (ch) { return ch === ' ' ? ch : ch + '̶'; }).join(''); }],
+      ['Underline', 'fun', function (t) { return Array.from(t).map(function (ch) { return ch === ' ' ? ch : ch + '̲'; }).join(''); }],
+      ['Upside down', 'fun', function (t) { return Array.from(t.toLowerCase()).reverse().map(function (ch) { return FLIP[ch] || ch; }).join(''); }]
+    ]);
+
+    var input = document.getElementById('text');
+    var list = document.getElementById('list');
+    var group = 'all';
+    var SAMPLE = 'Your text here';
+
+    function draw() {
+      var text = input.value.trim() ? input.value : SAMPLE;
+      list.innerHTML = '';
+      STYLES.forEach(function (s) {
+        if (group !== 'all' && s[1] !== group) return;
+        var out = s[2](text);
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'fx-item';
+        b.setAttribute('aria-label', 'Copy ' + s[0] + ' style');
+        b.innerHTML = '<span class="fx-text"><span class="fx-name"></span><span class="fx-out"></span></span><span class="fx-copy">Copy</span>';
+        b.querySelector('.fx-name').textContent = s[0];
+        b.querySelector('.fx-out').textContent = out;
+        b.addEventListener('click', function () { copy(out, b); });
+        list.appendChild(b);
+      });
+    }
+    function copy(text, el) {
+      var done = function () {
+        document.querySelectorAll('.fx-item.is-copied').forEach(function (x) { x.classList.remove('is-copied'); x.querySelector('.fx-copy').textContent = 'Copy'; });
+        el.classList.add('is-copied'); el.querySelector('.fx-copy').textContent = 'Copied';
+        var t = document.getElementById('toast'); t.textContent = 'Copied. Now paste it in your bio'; t.classList.add('is-on');
+        setTimeout(function () { t.classList.remove('is-on'); }, 1600);
+      };
+      if (!input.value.trim()) {
+        input.focus();
+        var hint = document.getElementById('toast'); hint.textContent = 'Type your text first'; hint.classList.add('is-on');
+        setTimeout(function () { hint.classList.remove('is-on'); }, 1600);
+        return;
+      }
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done, function () { window.prompt('Copy this:', text); });
+    }
+    document.querySelectorAll('.fx-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        group = chip.dataset.group;
+        document.querySelectorAll('.fx-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        draw();
+      });
+    });
+    input.addEventListener('input', draw);
+    draw();
+  })();
+  </script>
+</body>
+</html>

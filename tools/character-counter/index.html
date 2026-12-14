@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Counter for Instagram, X, TikTok &amp; YouTube | FastAccs</title>
+  <meta name="description" content="Free social media character counter. Paste your post, bio or title and see instantly if it fits the limit on X, Instagram, TikTok, YouTube, Threads, LinkedIn and Facebook.">
+  <link rel="canonical" href="https://fastaccs.com/tools/character-counter/">
+  <meta name="theme-color" content="#07090C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FastAccs">
+  <meta property="og:url" content="https://fastaccs.com/tools/character-counter/">
+  <meta property="og:title" content="Social media character counter (free)">
+  <meta property="og:description" content="Paste your post and see if it fits on X, Instagram, TikTok, YouTube and more.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/shared/tools.css">
+  <style>
+    .cc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .cc-stat { border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
+    .cc-stat b { display: block; font-family: var(--head); font-size: 22px; }
+    .cc-stat span { color: var(--text-dim); font-size: 12px; }
+    .cc-limits { display: grid; gap: 10px; }
+    .cc-limit { display: grid; gap: 6px; }
+    .cc-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+    .cc-top b { font-family: var(--head); }
+    .cc-top span { white-space: nowrap; color: var(--text-muted); font-family: var(--head); font-weight: 700; }
+    .cc-top span.is-over { color: var(--red); }
+    .cc-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .cc-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--green); transition: width 0.15s ease; }
+    .cc-bar i.is-near { background: var(--lime); }
+    .cc-bar i.is-over { background: var(--red); }
+    .cc-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .cc-tools .t-btn { min-height: 40px; font-size: 14px; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"Social Media Character Counter","url":"https://fastaccs.com/tools/character-counter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"FastAccs","url":"https://fastaccs.com/"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAccs","item":"https://fastaccs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://fastaccs.com/tools/"},{"@type":"ListItem","position":3,"name":"Character Counter","item":"https://fastaccs.com/tools/character-counter/"}]}
+  ]}
+  </script>
+  <script src="/assets/fa-ga4.js" defer></script>
+</head>
+<body>
+  <header class="t-top">
+    <a class="t-brand" href="/">FAST <b>ACCOUNTS</b></a>
+    <nav aria-label="Main"><a href="/tools/" aria-current="page">Tools</a></nav>
+  </header>
+
+  <main class="t-page">
+    <p class="t-crumbs"><a href="/">FastAccs</a> / <a href="/tools/">Tools</a> / Character counter</p>
+    <p class="t-eyebrow">Free tool</p>
+    <h1 class="t-title">Character Counter</h1>
+    <p class="t-lede">Paste your post, bio or title. See straight away whether it fits on each app.</p>
+    <p class="t-private">Works on your device. Nothing you type is sent anywhere.</p>
+
+    <div class="t-grid t-grid--2">
+      <section class="t-card">
+        <label class="sr-only" for="text">Your text</label>
+        <textarea class="t-textarea" id="text" placeholder="Type or paste your post here" autocomplete="off"></textarea>
+        <div class="cc-stats">
+          <div class="cc-stat"><b id="chars">0</b><span>characters</span></div>
+          <div class="cc-stat"><b id="words">0</b><span>words</span></div>
+          <div class="cc-stat"><b id="tags">0</b><span>hashtags</span></div>
+          <div class="cc-stat"><b id="lines">0</b><span>lines</span></div>
+        </div>
+        <div class="cc-tools">
+          <button type="button" class="t-btn t-btn--ghost" id="copy">Copy text</button>
+          <button type="button" class="t-btn t-btn--ghost" id="clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="t-card t-sticky" aria-live="polite">
+        <h2 class="t-result-label" style="text-align:left;margin-bottom:12px">Fits on…</h2>
+        <div class="cc-limits" id="limits"></div>
+        <p class="t-dim" style="margin-top:12px">X counts each link as 23 and most emoji as 2, like the app does. Limits change now and then; these are the current standard ones.</p>
+      </section>
+    </div>
+
+    <section class="t-section t-prose">
+      <h2 class="t-h2">Character limits by platform</h2>
+      <div class="t-table" id="table"></div>
+
+      <h2 class="t-h2">Tips for posts that fit and get read</h2>
+      <ul>
+        <li><strong>Front-load the point.</strong> Instagram shows about 125 characters before "more", so put the hook first.</li>
+        <li><strong>Bios are tiny</strong> (150 on Instagram, 80 on TikTok): say who you are and what people get, then add one link.</li>
+        <li><strong>Keep hashtags few and relevant.</strong> Three to five specific ones beat thirty general ones.</li>
+      </ul>
+
+      <h2 class="t-h2">Questions</h2>
+      <dl class="t-faq">
+        <div><dt>How many characters can an X post have?</dt><dd>280 for standard accounts. Links always count as 23 characters, and most emoji and some symbols count as 2.</dd></div>
+        <div><dt>What is the Instagram caption limit?</dt><dd>2,200 characters, with up to 30 hashtags. Only the first lines show before "more".</dd></div>
+        <div><dt>Do emojis count as one character?</dt><dd>On most apps an emoji counts as one. X counts most emoji as two, and this counter follows that for X.</dd></div>
+      </dl>
+
+      <h2 class="t-h2">More free tools</h2>
+      <div class="t-more">
+        <a href="/tools/instagram-fonts/"><b>Instagram Fonts</b><span>Fancy text for bios and captions</span></a>
+        <a href="/tools/engagement-rate-calculator/"><b>Engagement Rate</b><span>How your posts compare with the average</span></a>
+        <a href="/tools/follower-growth-calculator/"><b>Follower Growth</b><span>Your growth rate and when you'll hit a goal</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="t-toast" id="toast" role="status"></div>
+  <footer class="t-foot"><span>© FastAccs</span><a href="/tools/">All free tools</a></footer>
+
+  <script>
+  (function () {
+    var LIMITS = [
+      { key: 'x', name: 'X post', max: 280, weighted: true },
+      { key: 'threads', name: 'Threads post', max: 500 },
+      { key: 'igbio', name: 'Instagram bio', max: 150 },
+      { key: 'igcap', name: 'Instagram caption', max: 2200 },
+      { key: 'ttbio', name: 'TikTok bio', max: 80 },
+      { key: 'ttcap', name: 'TikTok caption', max: 2200 },
+      { key: 'yttitle', name: 'YouTube title', max: 100 },
+      { key: 'ytdesc', name: 'YouTube description', max: 5000 },
+      { key: 'li', name: 'LinkedIn post', max: 3000 },
+      { key: 'fb', name: 'Facebook post', max: 63206 }
+    ];
+    var $ = function (id) { return document.getElementById(id); };
+    var seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
+    function graphemes(text) { return seg ? Array.from(seg.segment(text), function (s) { return s.segment; }) : Array.from(text); }
+    // X's own weighting: these ranges count 1, everything else (incl. emoji) counts 2; links count 23.
+    function light(c) { return (c <= 0x10FF) || (c >= 0x2000 && c <= 0x200D) || (c >= 0x2010 && c <= 0x201F) || (c >= 0x2032 && c <= 0x2037); }
+    var URL_RE = /\bhttps?:\/\/[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|co|ng|me|app|ly|gg|tv|dev|xyz|info|biz)(?:\/[^\s]*)?/gi;
+    function xCount(text) {
+      var links = 0;
+      var stripped = text.replace(URL_RE, function () { links += 1; return ''; });
+      var total = 0;
+      graphemes(stripped).forEach(function (g) {
+        var c = g.codePointAt(0);
+        total += (Array.from(g).length === 1 && light(c)) ? 1 : 2;
+      });
+      return total + links * 23;
+    }
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+
+    LIMITS.forEach(function (l) {
+      var row = document.createElement('div'); row.className = 'cc-limit';
+      row.innerHTML = '<div class="cc-top"><b></b><span></span></div><div class="cc-bar"><i></i></div>';
+      row.querySelector('b').textContent = l.name;
+      l.el = row; $('limits').appendChild(row);
+      var tr = document.createElement('div'); tr.className = 't-tr';
+      tr.innerHTML = '<span></span><span class="t-num"></span>';
+      tr.children[0].textContent = l.name; tr.children[1].textContent = fmt(l.max);
+      $('table').appendChild(tr);
+    });
+
+    function update() {
+      var text = $('text').value;
+      var count = graphemes(text).length;
+      $('chars').textContent = fmt(count);
+      $('words').textContent = fmt((text.trim().match(/\S+/g) || []).length);
+      $('tags').textContent = fmt((text.match(/(^|\s)#[\p{L}\p{N}_]+/gu) || []).length);
+      $('lines').textContent = fmt(text ? text.split(/\n/).length : 0);
+      LIMITS.forEach(function (l) {
+        var used = l.weighted ? xCount(text) : count;
+        var left = l.max - used;
+        var span = l.el.querySelector('span'), bar = l.el.querySelector('i');
+        span.textContent = left >= 0 ? fmt(left) + ' left' : fmt(-left) + ' over';
+        span.classList.toggle('is-over', left < 0);
+        bar.style.width = Math.min(100, used / l.max * 100) + '%';
+        bar.classList.toggle('is-over', left < 0);
+        bar.classList.toggle('is-near', left >= 0 && used / l.max > 0.9);
+      });
+      try { localStorage.setItem('fa-cc-draft', text); } catch (e) { /* optional */ }
+    }
+    function toast(text) { var t = $('toast'); t.textContent = text; t.classList.add('is-on'); setTimeout(function () { t.classList.remove('is-on'); }, 1500); }
+    $('text').addEventListener('input', update);
+    $('copy').addEventListener('click', function () {
+      var text = $('text').value; if (!text) return;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Copied'); }, function () { window.prompt('Copy this:', text); });
+    });
+    $('clear').addEventListener('click', function () { $('text').value = ''; update(); $('text').focus(); });
+    try { var saved = localStorage.getItem('fa-cc-draft'); if (saved) $('text').value = saved; } catch (e) { /* optional */ }
+    update();
+  })();
+  </script>
+</body>
+</html>

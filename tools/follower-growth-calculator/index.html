@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Follower Growth Rate Calculator: When Will You Hit Your Goal? | FastAccs</title>
+  <meta name="description" content="Free follower growth calculator for Instagram, TikTok, X and YouTube. See your growth rate, followers per day and the date you'll reach your goal at your current pace.">
+  <link rel="canonical" href="https://fastaccs.com/tools/follower-growth-calculator/">
+  <meta name="theme-color" content="#07090C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FastAccs">
+  <meta property="og:url" content="https://fastaccs.com/tools/follower-growth-calculator/">
+  <meta property="og:title" content="Follower growth calculator (free)">
+  <meta property="og:description" content="Your growth rate, followers per day and when you'll hit your goal.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/shared/tools.css">
+  <style>
+    .fg-period { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 10px; }
+    .fg-period select { width: 100%; min-height: 48px; border: 1px solid var(--border-2); border-radius: 12px; background: var(--bg); font-family: var(--head); font-weight: 600; font-size: 16px; padding: 0 12px; }
+    .fg-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 18px; text-align: left; }
+    .fg-fact { border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .fg-fact b { display: block; font-family: var(--head); font-size: 20px; }
+    .fg-fact span { color: var(--text-dim); font-size: 12.5px; }
+    .fg-goal { margin-top: 16px; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--green) 10%, transparent); border: 1px solid color-mix(in srgb, var(--green) 30%, transparent); text-align: left; }
+    .fg-goal b { font-family: var(--head); }
+    [hidden] { display: none !important; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"Follower Growth Rate Calculator","url":"https://fastaccs.com/tools/follower-growth-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"FastAccs","url":"https://fastaccs.com/"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAccs","item":"https://fastaccs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://fastaccs.com/tools/"},{"@type":"ListItem","position":3,"name":"Follower Growth Calculator","item":"https://fastaccs.com/tools/follower-growth-calculator/"}]}
+  ]}
+  </script>
+  <script src="/assets/fa-ga4.js" defer></script>
+</head>
+<body>
+  <header class="t-top">
+    <a class="t-brand" href="/">FAST <b>ACCOUNTS</b></a>
+    <nav aria-label="Main"><a href="/tools/" aria-current="page">Tools</a></nav>
+  </header>
+
+  <main class="t-page">
+    <p class="t-crumbs"><a href="/">FastAccs</a> / <a href="/tools/">Tools</a> / Follower growth</p>
+    <p class="t-eyebrow">Free tool</p>
+    <h1 class="t-title">Follower Growth Calculator</h1>
+    <p class="t-lede">See how fast you're growing, and the day you'll reach your goal if you keep this pace.</p>
+    <p class="t-private">Works on your device. Nothing you type is sent anywhere.</p>
+
+    <div class="t-grid t-grid--2">
+      <section class="t-card">
+        <div class="t-row">
+          <label class="t-field" style="margin-top:0"><span class="t-label">Followers before</span><input class="t-input t-input--big" id="before" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,400"></label>
+          <label class="t-field" style="margin-top:0"><span class="t-label">Followers now</span><input class="t-input t-input--big" id="now" inputmode="decimal" autocomplete="off" placeholder="e.g. 3.1k"></label>
+        </div>
+        <div class="t-field">
+          <span class="t-label" id="period-label">How long ago was "before"?</span>
+          <div class="fg-period" role="group" aria-labelledby="period-label">
+            <input class="t-input" id="amount" inputmode="numeric" autocomplete="off" value="30" aria-label="Amount">
+            <select id="unit" aria-label="Unit">
+              <option value="1">days</option>
+              <option value="7">weeks</option>
+              <option value="30.4375">months</option>
+            </select>
+          </div>
+        </div>
+        <label class="t-field"><span class="t-label">Your goal (optional)</span><input class="t-input" id="goal" inputmode="decimal" autocomplete="off" placeholder="e.g. 10k"></label>
+        <p class="t-hint" id="hint" style="margin-top:10px"></p>
+      </section>
+
+      <section class="t-card t-result t-sticky" aria-live="polite">
+        <h2 class="t-result-label">Growth over this period</h2>
+        <p class="t-big t-big--empty" id="growth">—</p>
+        <div id="body" hidden>
+          <p class="t-muted" style="margin-top:10px" id="summary"></p>
+          <div class="fg-facts">
+            <div class="fg-fact"><b id="perday"></b><span>followers a day</span></div>
+            <div class="fg-fact"><b id="monthly"></b><span>growth a month</span></div>
+            <div class="fg-fact"><b id="in30"></b><span>in 30 days</span></div>
+            <div class="fg-fact"><b id="in90"></b><span>in 90 days</span></div>
+          </div>
+          <div class="fg-goal" id="goal-box" hidden></div>
+        </div>
+        <p class="t-muted" style="margin-top:12px" id="empty">Type your followers before and now. Results show as you type.</p>
+      </section>
+    </div>
+
+    <section class="t-section t-prose">
+      <h2 class="t-h2">How follower growth rate is calculated</h2>
+      <p><strong>Growth rate = (followers now − followers before) ÷ followers before × 100.</strong></p>
+      <p>Example: going from 2,400 to 3,100 followers in 30 days is 700 new followers, a 29.2% growth rate, about 23 a day. The 30- and 90-day figures assume you keep growing by the same number each day.</p>
+
+      <h2 class="t-h2">Ways to grow faster</h2>
+      <ul>
+        <li><strong>Post short video consistently.</strong> Reels and TikToks reach people who don't follow you yet.</li>
+        <li><strong>Make your bio clear</strong>: who you are and why someone should follow, in one line.</li>
+        <li><strong>Work with accounts your size</strong>: shout-outs, collabs and duets share audiences.</li>
+        <li><strong>Track it monthly</strong> with this calculator and keep what works.</li>
+      </ul>
+
+      <h2 class="t-h2">Questions</h2>
+      <dl class="t-faq">
+        <div><dt>What is a good follower growth rate?</dt><dd>For most accounts, 2% to 5% a month is solid steady growth. New and small accounts often grow much faster, while very large accounts grow slower in percentage terms.</dd></div>
+        <div><dt>Why did my followers go down?</dt><dd>Apps regularly remove inactive and fake accounts, and some people unfollow. A small drop now and then is normal.</dd></div>
+        <div><dt>Do you keep my numbers?</dt><dd>No. Everything happens on your device.</dd></div>
+      </dl>
+
+      <h2 class="t-h2">More free tools</h2>
+      <div class="t-more">
+        <a href="/tools/engagement-rate-calculator/"><b>Engagement Rate</b><span>How your posts compare with the average</span></a>
+        <a href="/tools/instagram-fonts/"><b>Instagram Fonts</b><span>Fancy text for bios and captions</span></a>
+        <a href="/tools/character-counter/"><b>Character Counter</b><span>Check posts against each app's limit</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="t-foot"><span>© FastAccs</span><a href="/tools/">All free tools</a></footer>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function parseCount(raw) {
+      var text = String(raw || '').trim().toLowerCase().replace(/[,\s_]/g, '');
+      if (!text) return null;
+      var m = text.match(/^(\d+(?:\.\d+)?|\.\d+)([kmb])?$/);
+      if (!m) return null;
+      var v = Number(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : m[2] === 'b' ? 1e9 : 1);
+      return isFinite(v) ? Math.round(v) : null;
+    }
+    var whole = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var signed = function (n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + whole(Math.abs(n)); };
+    function pct(p) { var d = Math.abs(p) >= 100 ? 0 : Math.abs(p) >= 10 ? 1 : 2; return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%'; }
+    function update() {
+      var before = parseCount($('before').value), now = parseCount($('now').value);
+      var amount = Number(String($('amount').value).replace(/[^\d.]/g, ''));
+      var days = amount * Number($('unit').value);
+      var goal = parseCount($('goal').value);
+      $('hint').textContent = '';
+      if (!(before > 0) || now === null || !(days > 0)) {
+        $('growth').textContent = '—'; $('growth').classList.add('t-big--empty');
+        $('body').hidden = true; $('empty').hidden = false;
+        if (before === 0) $('hint').textContent = 'Followers before must be more than 0.';
+        return;
+      }
+      var gained = now - before;
+      var growth = gained / before * 100;
+      var perDay = gained / days;
+      var monthly = (Math.pow(now / before, 30.4375 / days) - 1) * 100;
+      $('growth').textContent = pct(growth); $('growth').classList.remove('t-big--empty');
+      $('summary').textContent = signed(gained) + ' followers in ' + whole(days) + ' day' + (Math.round(days) === 1 ? '' : 's') + '.';
+      $('perday').textContent = signed(Math.round(perDay * 10) / 10);
+      $('monthly').textContent = isFinite(monthly) ? pct(monthly) : '—';
+      $('in30').textContent = whole(Math.max(0, now + perDay * 30));
+      $('in90').textContent = whole(Math.max(0, now + perDay * 90));
+      var box = $('goal-box');
+      if (goal && goal > now) {
+        box.hidden = false;
+        if (perDay > 0) {
+          var daysToGoal = Math.ceil((goal - now) / perDay);
+          var date = new Date(Date.now() + daysToGoal * 86400000);
+          var when = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+          var span = daysToGoal < 60 ? daysToGoal + ' days' : daysToGoal < 730 ? Math.round(daysToGoal / 30.4375) + ' months' : (daysToGoal / 365.25).toFixed(1) + ' years';
+          box.innerHTML = 'At this pace you’ll reach <b></b> in about <b></b> (around <b></b>).';
+          var bs = box.querySelectorAll('b'); bs[0].textContent = whole(goal); bs[1].textContent = span; bs[2].textContent = when;
+        } else {
+          box.textContent = 'You’re not growing at the moment, so there’s no date for ' + whole(goal) + ' yet.';
+        }
+      } else if (goal && goal <= now) {
+        box.hidden = false; box.textContent = 'You’ve already passed ' + whole(goal) + '. Time for a bigger goal.';
+      } else box.hidden = true;
+      $('body').hidden = false; $('empty').hidden = true;
+    }
+    ['before', 'now', 'amount', 'goal'].forEach(function (id) { $(id).addEventListener('input', update); });
+    $('unit').addEventListener('change', update);
+    update();
+  })();
+  </script>
+</body>
+</html>

@@ -3,199 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Tools — FASTACCS</title>
-  <meta name="description" content="Free browser-based tools. 100% private — data never leaves your device.">
+  <title>Free Social Media Tools: Engagement Rate, Instagram Fonts &amp; More | FastAccs</title>
+  <meta name="description" content="Free tools for creators and account owners: engagement rate calculator, Instagram fonts, character counter, follower growth calculator and a 2FA code generator. No sign-up, works in your browser.">
+  <link rel="canonical" href="https://fastaccs.com/tools/">
   <meta name="theme-color" content="#07090C">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FastAccs">
   <meta property="og:url" content="https://fastaccs.com/tools/">
-  <meta property="og:title" content="Tools — FASTACCS">
-  <meta property="og:description" content="Free browser-based tools. 100% private — data never leaves your device.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='22' font-family='monospace' font-weight='bold' fill='%234A9B7F'>%3E_</text></svg>">
-  <link rel="canonical" href="https://fastaccs.com/tools/">
+  <meta property="og:title" content="Free social media tools by FastAccs">
+  <meta property="og:description" content="Engagement rate, Instagram fonts, character counter, follower growth and 2FA codes. Free, no sign-up.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/shared/tools.css">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #07090C;
-      --text: rgba(255,255,255,0.92);
-      --text-muted: rgba(255,255,255,0.68);
-      --text-dim: rgba(255,255,255,0.45);
-      --border: rgba(255,255,255,0.10);
-      --border-2: rgba(255,255,255,0.14);
-      --surface: rgba(255,255,255,0.04);
-      --green: #05D471;
-      --blue: #696DFA;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: linear-gradient(180deg, #07090C 0%, #050607 100%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      -webkit-font-smoothing: antialiased;
-      padding: 32px 20px;
-    }
-
-    .page {
-      text-align: center;
-      max-width: 560px;
-      width: 100%;
-    }
-
-    .back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-dim);
-      text-decoration: none;
-      margin-bottom: 32px;
-      transition: color 0.2s;
-    }
-    .back:hover { color: var(--text-muted); }
-
-    h1 {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: var(--text-dim);
-      margin-bottom: 32px;
-    }
-
-    .tools {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .tool {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      text-decoration: none;
-      color: var(--text);
-      text-align: left;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .tool:hover {
-      border-color: var(--border-2);
-      transform: translateY(-1px);
-    }
-
-    .tool-icon {
-      font-size: 22px;
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      background: rgba(5,212,113,0.08);
-      border: 1px solid rgba(5,212,113,0.15);
-      border-radius: 10px;
-    }
-
-    .tool-name {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .tool-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .badge {
-      margin-left: auto;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border-radius: 6px;
-      flex-shrink: 0;
-      background: rgba(5,212,113,0.10);
-      border: 1px solid rgba(5,212,113,0.22);
-      color: var(--green);
-    }
-
-    .footer {
-      margin-top: 40px;
-      font-size: 11px;
-      color: var(--text-dim);
-    }
+    .hub-group { margin-top: 34px; }
+    .hub-group h2 { font-family: var(--head); font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+    .hub-grid { display: grid; gap: 12px; }
+    @media (min-width: 680px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .hub-card { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-1); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+    .hub-card:hover { border-color: var(--border-2); transform: translateY(-1px); }
+    .hub-icon { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; font-size: 22px; font-family: var(--head); font-weight: 800; color: var(--green); background: rgba(5, 212, 113, 0.09); border: 1px solid rgba(5, 212, 113, 0.18); }
+    .hub-card b { display: block; font-family: var(--head); font-size: 17px; }
+    .hub-card p { color: var(--text-muted); font-size: 14px; margin-top: 3px; }
+    .hub-new { display: inline-block; vertical-align: 2px; margin-left: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: var(--lime); border-radius: 6px; padding: 2px 7px; }
   </style>
-  <script src="../assets/fa-ga4.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"Free social media tools","url":"https://fastaccs.com/tools/","publisher":{"@type":"Organization","name":"FastAccs","url":"https://fastaccs.com/"},
+   "mainEntity":{"@type":"ItemList","itemListElement":[
+     {"@type":"ListItem","position":1,"name":"Engagement Rate Calculator","url":"https://fastaccs.com/tools/engagement-rate-calculator/"},
+     {"@type":"ListItem","position":2,"name":"Instagram Fonts","url":"https://fastaccs.com/tools/instagram-fonts/"},
+     {"@type":"ListItem","position":3,"name":"Character Counter","url":"https://fastaccs.com/tools/character-counter/"},
+     {"@type":"ListItem","position":4,"name":"Follower Growth Calculator","url":"https://fastaccs.com/tools/follower-growth-calculator/"},
+     {"@type":"ListItem","position":5,"name":"easyLogin 2FA Code Generator","url":"https://fastaccs.com/tools/easylogin/"},
+     {"@type":"ListItem","position":6,"name":"Logs Formatter","url":"https://fastaccs.com/tools/logsformatter/"},
+     {"@type":"ListItem","position":7,"name":"CSV Lazer","url":"https://fastaccs.com/tools/csv-lazer/"},
+     {"@type":"ListItem","position":8,"name":"BatchPrep","url":"https://fastaccs.com/tools/batchprep/"}
+   ]}}
+  </script>
+  <script src="/assets/fa-ga4.js" defer></script>
 </head>
 <body>
-  <div class="page">
-    <a href="/" class="back">← FASTACCS</a>
-    <h1>Tools</h1>
-    <p class="subtitle">Browser-based · 100% private</p>
+  <header class="t-top">
+    <a class="t-brand" href="/">FAST <b>ACCOUNTS</b></a>
+    <nav aria-label="Main"><a href="/tools/" aria-current="page">Tools</a></nav>
+  </header>
 
-    <div class="tools">
-      <a href="/tools/easylogin/" class="tool">
-        <div class="tool-icon">🔐</div>
-        <div>
-          <div class="tool-name">easyLogin</div>
-          <div class="tool-desc">TOTP 2FA code generator. Shareable via link.</div>
-        </div>
-      </a>
+  <main class="t-page">
+    <p class="t-eyebrow">Free tools</p>
+    <h1 class="t-title">Free social media tools</h1>
+    <p class="t-lede">Quick, free tools for creators and anyone who runs social media accounts. No sign-up. Everything runs in your browser.</p>
+    <p class="t-private">Private by design: nothing you type leaves your device.</p>
 
-      <a href="/tools/logsformatter/" class="tool">
-        <div class="tool-icon">📋</div>
-        <div>
-          <div class="tool-name">Logs Formatter</div>
-          <div class="tool-desc">Bulk credential log parser with 2FA link generation.</div>
-        </div>
-      </a>
+    <section class="hub-group" aria-labelledby="creators">
+      <h2 id="creators">For creators</h2>
+      <div class="hub-grid">
+        <a class="hub-card" href="/tools/engagement-rate-calculator/"><span class="hub-icon" aria-hidden="true">%</span><span><b>Engagement Rate Calculator <span class="hub-new">New</span></b><p>Your engagement rate on Instagram, TikTok, X or Facebook, and how it compares with the average account.</p></span></a>
+        <a class="hub-card" href="/tools/instagram-fonts/"><span class="hub-icon" aria-hidden="true">𝓐</span><span><b>Instagram Fonts <span class="hub-new">New</span></b><p>Copy and paste bold, cursive, bubble and other fancy text for your bio and captions.</p></span></a>
+        <a class="hub-card" href="/tools/character-counter/"><span class="hub-icon" aria-hidden="true">Aa</span><span><b>Character Counter <span class="hub-new">New</span></b><p>Check posts, bios and titles against the limit on X, Instagram, TikTok, YouTube and more.</p></span></a>
+        <a class="hub-card" href="/tools/follower-growth-calculator/"><span class="hub-icon" aria-hidden="true">↗</span><span><b>Follower Growth Calculator <span class="hub-new">New</span></b><p>Your growth rate, followers per day and the date you'll hit your goal.</p></span></a>
+      </div>
+    </section>
 
-      <a href="/tools/batchprep/" class="tool">
-        <div class="tool-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05D471" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-          </svg>
-        </div>
-        <div>
-          <div class="tool-name">BatchPrep</div>
-          <div class="tool-desc">Add prefix &amp; suffix to multiple links at once. Copy or download as .txt.</div>
-        </div>
-      </a>
+    <section class="hub-group" aria-labelledby="owners">
+      <h2 id="owners">For account owners</h2>
+      <div class="hub-grid">
+        <a class="hub-card" href="/tools/easylogin/"><span class="hub-icon" aria-hidden="true">🔐</span><span><b>easyLogin: 2FA Code Generator</b><p>Paste a 2FA secret key and get the current 6-digit login code, like an authenticator app.</p></span></a>
+        <a class="hub-card" href="/tools/logsformatter/"><span class="hub-icon" aria-hidden="true">≡</span><span><b>Logs Formatter</b><p>Turn messy account login details into a clean, readable list.</p></span></a>
+        <a class="hub-card" href="/tools/csv-lazer/"><span class="hub-icon" aria-hidden="true">⚡</span><span><b>CSV Lazer</b><p>Paste account logs in almost any format and download a clean CSV.</p></span></a>
+        <a class="hub-card" href="/tools/batchprep/"><span class="hub-icon" aria-hidden="true">⇢</span><span><b>BatchPrep</b><p>Add the same prefix or suffix to a whole list of links at once.</p></span></a>
+      </div>
+    </section>
+  </main>
 
-      <a href="/tools/csv-lazer/" class="tool">
-        <div class="tool-icon">⚡</div>
-        <div>
-          <div class="tool-name">CSV Lazer</div>
-          <div class="tool-desc">Agnostic credential parser to CSV with flexible field detection.</div>
-        </div>
-      </a>
-    </div>
-
-    <p class="footer">by FA Technologies LTD</p>
-  </div>
+  <footer class="t-foot"><span>© FastAccs</span><a href="/">fastaccs.com</a></footer>
 </body>
 </html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement Rate Calculator: Instagram, TikTok, X &amp; Facebook | FastAccs</title>
+  <meta name="description" content="Free engagement rate calculator. Type your followers, likes and comments to see your rate instantly and how it compares with the average account on Instagram, TikTok, X or Facebook.">
+  <link rel="canonical" href="https://fastaccs.com/tools/engagement-rate-calculator/">
+  <meta name="theme-color" content="#07090C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FastAccs">
+  <meta property="og:url" content="https://fastaccs.com/tools/engagement-rate-calculator/">
+  <meta property="og:title" content="Engagement Rate Calculator (free)">
+  <meta property="og:description" content="See your engagement rate in seconds and how it compares with the average account. Instagram, TikTok, X and Facebook.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/shared/tools.css">
+  <style>
+    .er-seg { margin-top: 0; }
+    .er-modes { margin-top: 18px; }
+    .er-posts { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .er-post, .er-posts-head { display: grid; grid-template-columns: 22px repeat(var(--cols), minmax(0, 1fr)) 34px; gap: 6px; align-items: center; }
+    .er-posts-head span { color: var(--text-dim); font-size: 12px; font-weight: 600; }
+    .er-post .t-input { min-height: 44px; font-size: 15px; padding: 8px 9px; }
+    .er-n { color: var(--text-dim); font-size: 13px; text-align: center; }
+    .er-x { width: 34px; height: 34px; border-radius: 999px; color: var(--text-dim); font-size: 18px; }
+    .er-x:hover { background: var(--surface-2); color: var(--text); }
+    .er-scale { position: relative; margin: 28px 0 8px; padding-top: 14px; }
+    .er-bands { display: flex; gap: 3px; height: 10px; border-radius: 999px; overflow: hidden; }
+    .er-bands span:nth-child(1) { flex: 0.5; background: color-mix(in srgb, var(--red) 55%, transparent); }
+    .er-bands span:nth-child(2) { flex: 1; background: color-mix(in srgb, var(--blue) 55%, transparent); }
+    .er-bands span:nth-child(3) { flex: 1.5; background: color-mix(in srgb, var(--green) 60%, transparent); }
+    .er-bands span:nth-child(4) { flex: 1; background: color-mix(in srgb, var(--lime) 70%, transparent); }
+    .er-avg { position: absolute; top: 0; left: 25%; width: 2px; height: 26px; background: var(--text-muted); transform: translateX(-1px); }
+    .er-avg span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); color: var(--text-dim); font-size: 11px; }
+    .er-marker { position: absolute; top: 8px; width: 20px; height: 20px; border-radius: 999px; background: var(--tone); border: 3px solid var(--bg-1); box-shadow: 0 0 0 2px var(--tone); transform: translateX(-50%); transition: left 0.2s ease; }
+    .er-scale-labels { display: grid; grid-template-columns: 0.5fr 1fr 1.5fr 1fr; margin-top: 6px; color: var(--text-dim); font-size: 11px; }
+    .er-share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+    .er-peek { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: none; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--border-2); border-radius: 16px; background: var(--bg-2); box-shadow: 0 12px 30px rgba(0,0,0,.45); text-align: left; }
+    .er-peek.is-on { display: flex; }
+    .er-peek b { font-family: var(--head); font-size: 22px; }
+    .er-peek i { font-style: normal; font-family: var(--head); font-weight: 800; color: var(--tone); }
+    .er-peek span { margin-left: auto; color: var(--text-muted); font-size: 14px; }
+    @media (min-width: 900px) { .er-peek { display: none !important; } }
+    [hidden] { display: none !important; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"Engagement Rate Calculator","url":"https://fastaccs.com/tools/engagement-rate-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"FastAccs","url":"https://fastaccs.com/"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAccs","item":"https://fastaccs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://fastaccs.com/tools/"},{"@type":"ListItem","position":3,"name":"Engagement Rate Calculator","item":"https://fastaccs.com/tools/engagement-rate-calculator/"}]}
+  ]}
+  </script>
+  <script src="/assets/fa-ga4.js" defer></script>
+</head>
+<body>
+  <header class="t-top">
+    <a class="t-brand" href="/">FAST <b>ACCOUNTS</b></a>
+    <nav aria-label="Main"><a href="/tools/" aria-current="page">Tools</a></nav>
+  </header>
+
+  <main class="t-page">
+    <p class="t-crumbs"><a href="/">FastAccs</a> / <a href="/tools/">Tools</a> / Engagement rate</p>
+    <p class="t-eyebrow">Free tool</p>
+    <h1 class="t-title">Engagement Rate Calculator</h1>
+    <p class="t-lede">See your engagement rate in seconds, and how it compares with the average account. No sign-up.</p>
+    <p class="t-private">Works on your device. Nothing you type is sent anywhere.</p>
+
+    <div class="t-grid t-grid--2">
+      <section class="t-card" aria-label="Your numbers">
+        <div class="t-seg er-seg" role="radiogroup" aria-label="Platform" id="platforms"></div>
+
+        <label class="t-field">
+          <span class="t-label">Followers</span>
+          <input class="t-input t-input--big" id="followers" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,400 or 12.4k">
+          <span class="t-hint" id="followers-hint"></span>
+        </label>
+
+        <div class="t-seg er-modes" role="tablist" aria-label="How to enter your posts">
+          <button type="button" role="tab" aria-selected="true" data-mode="average">Average per post</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="posts">Work it out from my posts</button>
+        </div>
+
+        <div id="mode-average">
+          <div class="t-row">
+            <label class="t-field"><span class="t-label">Likes per post</span><input class="t-input" id="likes" inputmode="decimal" autocomplete="off" placeholder="e.g. 350"><span class="t-hint" id="likes-hint"></span></label>
+            <label class="t-field"><span class="t-label">Comments per post</span><input class="t-input" id="comments" inputmode="decimal" autocomplete="off" placeholder="e.g. 24"><span class="t-hint" id="comments-hint"></span></label>
+          </div>
+          <div class="t-row" id="more-average" hidden>
+            <label class="t-field"><span class="t-label" id="shares-label">Shares per post</span><input class="t-input" id="shares" inputmode="decimal" autocomplete="off" placeholder="optional"></label>
+            <label class="t-field" id="saves-field"><span class="t-label" id="saves-label">Saves per post</span><input class="t-input" id="saves" inputmode="decimal" autocomplete="off" placeholder="optional"></label>
+          </div>
+        </div>
+
+        <div id="mode-posts" hidden>
+          <p class="t-hint" style="margin-top:12px">Type the numbers from your last few normal posts. We average them for you.</p>
+          <div class="er-posts" id="posts"></div>
+          <div class="t-actions">
+            <button type="button" class="t-link" id="add-post">+ Add a post</button>
+            <span class="t-hint" id="posts-average"></span>
+          </div>
+        </div>
+
+        <div class="t-actions">
+          <button type="button" class="t-link" id="toggle-more" aria-expanded="false"></button>
+          <button type="button" class="t-link t-link--quiet" id="clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="t-card t-result t-sticky" id="result" aria-live="polite">
+        <h2 class="t-result-label" id="result-label">Instagram engagement rate</h2>
+        <p class="t-big t-big--empty" id="rate">—</p>
+        <div id="result-body" hidden>
+          <p class="t-pill" id="rating"></p>
+          <p class="t-muted" style="margin-top:10px" id="compare"></p>
+          <div class="er-scale" aria-hidden="true">
+            <div class="er-bands"><span></span><span></span><span></span><span></span></div>
+            <span class="er-avg"><span>avg</span></span>
+            <span class="er-marker" id="marker"></span>
+            <div class="er-scale-labels"><span>Low</span><span>Average</span><span>Good</span><span>Excellent</span></div>
+          </div>
+          <p class="t-dim" style="margin-top:14px" id="workings"></p>
+          <p class="t-dim" style="margin-top:8px" id="beyond" hidden>That's more interactions than followers: your posts are reaching people who don't follow you yet.</p>
+          <div class="er-share">
+            <button type="button" class="t-btn" id="copy-result">Copy my result</button>
+            <button type="button" class="t-btn t-btn--ghost" id="copy-link">Copy link</button>
+          </div>
+        </div>
+        <p class="t-muted" style="margin-top:12px" id="result-empty">Type your followers and likes. Your rate shows up here as you type.</p>
+      </section>
+    </div>
+
+    <section class="t-section t-prose">
+      <h2 class="t-h2">Average engagement rate by platform</h2>
+      <div class="t-table" id="benchmarks"></div>
+      <p class="t-dim" style="margin-top:8px">Average per post, by followers. Source: <a href="https://www.socialinsider.io/social-media-benchmarks" target="_blank" rel="noopener noreferrer">Socialinsider 2025 social media benchmarks</a>.</p>
+
+      <h2 class="t-h2">How to calculate engagement rate</h2>
+      <p><strong>Engagement rate = (likes + comments + shares + saves on a post) ÷ followers × 100.</strong></p>
+      <p>Example: an Instagram account with 10,000 followers that gets 180 likes and 20 comments a post has an engagement rate of (180 + 20) ÷ 10,000 × 100 = <strong>2%</strong>. That's about 4 times the average Instagram account.</p>
+
+      <h2 class="t-h2">How to improve your engagement rate</h2>
+      <ol>
+        <li><strong>Post when your followers are online.</strong> Your app's insights show the hours they're most active.</li>
+        <li><strong>Hook in the first line or second.</strong> Most people decide whether to stop scrolling almost instantly.</li>
+        <li><strong>Ask a simple question</strong> people can answer in a word or two. Comments count more than likes.</li>
+        <li><strong>Reply to comments quickly</strong> in the first hour. It brings people back and lifts the post.</li>
+        <li><strong>Use video.</strong> Reels and TikToks reach people beyond your followers.</li>
+        <li><strong>Post consistently</strong> rather than in bursts, so followers expect and look for your posts.</li>
+      </ol>
+
+      <h2 class="t-h2">Questions</h2>
+      <dl class="t-faq">
+        <div><dt>What is a good engagement rate?</dt><dd>It depends on the platform. The average account gets about 2.5% on TikTok, 0.45% on Instagram and 0.15% on Facebook and X. Anything above the average is good; three times the average or more is excellent. Smaller accounts usually score higher than big ones.</dd></div>
+        <div><dt>Which posts should I use?</dt><dd>Your last 6 to 10 normal posts give the fairest picture. Leave out one-off viral posts and giveaways, or your rate will look higher than it really is.</dd></div>
+        <div><dt>Why is my engagement rate going down as I grow?</dt><dd>That's normal. As an account grows, a smaller share of followers sees and reacts to each post. Compare yourself with accounts of a similar size.</dd></div>
+        <div><dt>Do you save what I type?</dt><dd>No. The calculation happens on your device. Nothing you type is sent to us or stored.</dd></div>
+      </dl>
+
+      <h2 class="t-h2">More free tools</h2>
+      <div class="t-more">
+        <a href="/tools/instagram-fonts/"><b>Instagram Fonts</b><span>Fancy text for bios and captions</span></a>
+        <a href="/tools/character-counter/"><b>Character Counter</b><span>Check posts against each app's limit</span></a>
+        <a href="/tools/follower-growth-calculator/"><b>Follower Growth</b><span>Your growth rate and when you'll hit a goal</span></a>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="er-peek" id="peek" aria-label="See your full result"><b id="peek-rate"></b><i id="peek-rating"></i><span>See result ↓</span></button>
+  <div class="t-toast" id="toast" role="status"></div>
+
+  <footer class="t-foot"><span>© FastAccs</span><a href="/tools/">All free tools</a></footer>
+
+  <script>
+  (function () {
+    var PLATFORMS = {
+      instagram: { label: 'Instagram', short: 'Instagram', avg: 0.45, share: 'Shares', saves: true, save: 'Saves' },
+      tiktok: { label: 'TikTok', short: 'TikTok', avg: 2.5, share: 'Shares', saves: true, save: 'Saves' },
+      x: { label: 'X (Twitter)', short: 'X', avg: 0.15, share: 'Reposts', saves: true, save: 'Bookmarks' },
+      facebook: { label: 'Facebook', short: 'Facebook', avg: 0.15, share: 'Shares', saves: false, save: 'Saves' }
+    };
+    var ORDER = ['instagram', 'tiktok', 'x', 'facebook'];
+    var RATING = { low: ['Low', '#ff5050'], average: ['Average', '#aaadff'], good: ['Good', '#05d471'], excellent: ['Excellent', '#eeff4e'] };
+    var state = { platform: 'instagram', mode: 'average', more: false };
+    var $ = function (id) { return document.getElementById(id); };
+
+    function parseCount(raw) {
+      if (raw == null) return null;
+      var text = String(raw).trim().toLowerCase().replace(/[,\s_]/g, '');
+      if (!text) return null;
+      var m = text.match(/^(\d+(?:\.\d+)?|\.\d+)([kmb])?$/);
+      if (!m) return null;
+      var mult = m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : m[2] === 'b' ? 1e9 : 1;
+      var v = Number(m[1]) * mult;
+      return isFinite(v) ? Math.round(v) : null;
+    }
+    var whole = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    function pct(p) { var d = p >= 100 ? 0 : p >= 10 ? 1 : 2; return p.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%'; }
+    function times(t) { return t >= 10 ? Math.round(t) + '×' : t.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '×'; }
+    function rate(p, avg) { var r = p / avg; return r < 0.5 ? 'low' : r < 1.5 ? 'average' : r < 3 ? 'good' : 'excellent'; }
+
+    // Platform picker and benchmark table
+    ORDER.forEach(function (key) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.platform = key; b.textContent = PLATFORMS[key].short;
+      b.addEventListener('click', function () { state.platform = key; render(); });
+      $('platforms').appendChild(b);
+      var row = document.createElement('div'); row.className = 't-tr'; row.dataset.platform = key;
+      row.innerHTML = '<span>' + PLATFORMS[key].label + '</span><span class="t-num">' + pct(PLATFORMS[key].avg) + '</span>';
+      $('benchmarks').appendChild(row);
+    });
+
+    // Posts mode rows
+    var posts = [];
+    function addPost(values) {
+      if (posts.length >= 12) return;
+      posts.push(values || { likes: '', comments: '', shares: '', saves: '' });
+      drawPosts();
+    }
+    function drawPosts() {
+      var p = PLATFORMS[state.platform];
+      var cols = ['likes', 'comments'].concat(state.more ? ['shares'] : [], state.more && p.saves ? ['saves'] : []);
+      var names = { likes: 'Likes', comments: 'Comments', shares: p.share, saves: p.save };
+      var box = $('posts'); box.innerHTML = ''; box.style.setProperty('--cols', cols.length);
+      var head = document.createElement('div'); head.className = 'er-posts-head'; head.setAttribute('aria-hidden', 'true');
+      head.innerHTML = '<span></span>' + cols.map(function (c) { return '<span>' + names[c] + '</span>'; }).join('') + '<span></span>';
+      box.appendChild(head);
+      posts.forEach(function (row, i) {
+        var el = document.createElement('div'); el.className = 'er-post';
+        el.innerHTML = '<span class="er-n">' + (i + 1) + '</span>';
+        cols.forEach(function (c) {
+          var input = document.createElement('input');
+          input.className = 't-input'; input.inputMode = 'decimal'; input.autocomplete = 'off'; input.value = row[c];
+          input.setAttribute('aria-label', 'Post ' + (i + 1) + ' ' + names[c].toLowerCase());
+          input.addEventListener('input', function () { row[c] = input.value; update(); });
+          el.appendChild(input);
+        });
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'er-x'; x.textContent = '×';
+        x.setAttribute('aria-label', 'Remove post ' + (i + 1));
+        x.addEventListener('click', function () { posts.splice(i, 1); if (!posts.length) addPost(); else drawPosts(); update(); });
+        el.appendChild(x);
+        box.appendChild(el);
+      });
+      $('add-post').hidden = posts.length >= 12;
+    }
+
+    function figures() {
+      var p = PLATFORMS[state.platform];
+      if (state.mode === 'posts') {
+        var filled = posts.filter(function (r) { return ['likes', 'comments', 'shares', 'saves'].some(function (k) { return parseCount(r[k]) !== null; }); });
+        var mean = function (k) {
+          var vals = filled.map(function (r) { return parseCount(r[k]); }).filter(function (v) { return v !== null; });
+          return vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / filled.length : null;
+        };
+        return { likes: mean('likes'), comments: mean('comments'), shares: state.more ? mean('shares') : null, saves: state.more && p.saves ? mean('saves') : null, count: filled.length };
+      }
+      return { likes: parseCount($('likes').value), comments: parseCount($('comments').value), shares: state.more ? parseCount($('shares').value) : null, saves: state.more && p.saves ? parseCount($('saves').value) : null, count: 1 };
+    }
+
+    function hint(input, hintEl) {
+      var raw = input.value, v = parseCount(raw);
+      var bad = raw.trim() !== '' && v === null;
+      input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (!hintEl) return;
+      hintEl.className = 't-hint' + (bad ? ' t-hint--bad' : '');
+      hintEl.textContent = bad ? 'Numbers only, like 12400 or 12.4k' : (v !== null && /[kmb]/i.test(raw) ? '= ' + whole(v) : '');
+    }
+
+    var current = null;
+    function update() {
+      var p = PLATFORMS[state.platform];
+      hint($('followers'), $('followers-hint')); hint($('likes'), $('likes-hint')); hint($('comments'), $('comments-hint'));
+      var followers = parseCount($('followers').value) || 0;
+      var f = figures();
+      var parts = [f.likes, f.comments, f.shares, f.saves];
+      var has = parts.some(function (v) { return v !== null; });
+      if (state.mode === 'posts') $('posts-average').textContent = f.count ? 'Average of ' + f.count + ' post' + (f.count === 1 ? '' : 's') + ': ' + whole(f.likes || 0) + ' likes, ' + whole(f.comments || 0) + ' comments' : '';
+      $('result-label').textContent = p.label + ' engagement rate';
+      if (!(followers > 0) || !has) {
+        current = null;
+        $('rate').textContent = '—'; $('rate').classList.add('t-big--empty');
+        $('result-body').hidden = true; $('result-empty').hidden = false; peek();
+        syncUrl(followers, f);
+        return;
+      }
+      var interactions = parts.reduce(function (s, v) { return s + Math.max(0, v || 0); }, 0);
+      var r = interactions / followers * 100;
+      var key = rate(r, p.avg);
+      current = { rate: r, key: key, timesAvg: r / p.avg };
+      $('rate').textContent = pct(r); $('rate').classList.remove('t-big--empty');
+      $('rating').textContent = RATING[key][0]; $('rating').style.setProperty('--tone', RATING[key][1]);
+      $('compare').textContent = times(r / p.avg) + ' the average ' + p.label + ' account (' + pct(p.avg) + ').';
+      $('marker').style.left = Math.max(0, Math.min(100, r / (p.avg * 4) * 100)) + '%';
+      $('marker').style.setProperty('--tone', RATING[key][1]);
+      $('workings').textContent = whole(interactions) + ' interactions per post ÷ ' + whole(followers) + ' followers × 100';
+      $('beyond').hidden = !(interactions > followers);
+      $('result-body').hidden = false; $('result-empty').hidden = true;
+      peek();
+      syncUrl(followers, f);
+    }
+
+    function render() {
+      var p = PLATFORMS[state.platform];
+      document.querySelectorAll('#platforms button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.platform === state.platform)); });
+      document.querySelectorAll('#benchmarks .t-tr').forEach(function (r) { r.classList.toggle('is-on', r.dataset.platform === state.platform); });
+      document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.mode === state.mode)); });
+      $('mode-average').hidden = state.mode !== 'average'; $('mode-posts').hidden = state.mode !== 'posts';
+      $('more-average').hidden = !state.more;
+      $('shares-label').textContent = p.share + ' per post'; $('saves-label').textContent = p.save + ' per post';
+      $('saves-field').hidden = !p.saves;
+      $('toggle-more').textContent = (state.more ? '− Hide ' : '+ Add ') + p.share.toLowerCase() + (p.saves ? ' & ' + p.save.toLowerCase() : '');
+      $('toggle-more').setAttribute('aria-expanded', String(state.more));
+      drawPosts(); update();
+    }
+
+    // The calculation lives in the link so a result can be bookmarked or sent.
+    var PAGE = 'https://fastaccs.com/tools/engagement-rate-calculator/';
+    function linkFor(followers, f) {
+      var q = new URLSearchParams({ p: state.platform });
+      if (followers) q.set('f', String(followers));
+      if (current) {
+        if (f.likes !== null) q.set('l', String(Math.round(f.likes)));
+        if (f.comments !== null) q.set('c', String(Math.round(f.comments)));
+        if (f.shares !== null) q.set('s', String(Math.round(f.shares)));
+        if (f.saves !== null) q.set('v', String(Math.round(f.saves)));
+      }
+      return '?' + q.toString();
+    }
+    var lastLink = '';
+    function syncUrl(followers, f) {
+      lastLink = linkFor(followers, f);
+      if (location.search !== lastLink) history.replaceState(null, '', location.pathname + lastLink);
+    }
+
+    function toast(text) { var t = $('toast'); t.textContent = text; t.classList.add('is-on'); setTimeout(function () { t.classList.remove('is-on'); }, 1800); }
+    function copy(text, done) {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(done); }, function () { window.prompt('Copy this:', text); });
+    }
+
+    // On phones the result sits below the inputs: show a small live bar until it scrolls into view.
+    var resultVisible = true;
+    function peek() {
+      var on = current && !resultVisible;
+      $('peek').classList.toggle('is-on', Boolean(on));
+      if (on) { $('peek-rate').textContent = pct(current.rate); $('peek-rating').textContent = RATING[current.key][0]; $('peek-rating').style.setProperty('--tone', RATING[current.key][1]); }
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { resultVisible = e[0].isIntersecting; peek(); }, { threshold: 0.35 }).observe($('result'));
+    $('peek').addEventListener('click', function () { $('result').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+    ['followers', 'likes', 'comments', 'shares', 'saves'].forEach(function (id) { $(id).addEventListener('input', update); });
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { state.mode = b.dataset.mode; render(); }); });
+    $('toggle-more').addEventListener('click', function () { state.more = !state.more; render(); });
+    $('add-post').addEventListener('click', function () { addPost(); });
+    $('clear').addEventListener('click', function () { ['followers', 'likes', 'comments', 'shares', 'saves'].forEach(function (id) { $(id).value = ''; }); posts = []; addPost(); addPost(); addPost(); update(); });
+    $('copy-result').addEventListener('click', function () {
+      if (!current) return;
+      var p = PLATFORMS[state.platform];
+      copy('My ' + p.label + ' engagement rate is ' + pct(current.rate) + ' (' + RATING[current.key][0] + ', ' + times(current.timesAvg) + ' the average account). Check yours: ' + PAGE, 'Result copied');
+    });
+    $('copy-link').addEventListener('click', function () { copy(PAGE + lastLink, 'Link copied'); });
+
+    // Start from a shared link, if any.
+    var q = new URLSearchParams(location.search);
+    if (PLATFORMS[q.get('p')]) state.platform = q.get('p');
+    var read = function (k) { var v = parseCount(q.get(k)); return v === null ? '' : String(v); };
+    $('followers').value = read('f'); $('likes').value = read('l'); $('comments').value = read('c'); $('shares').value = read('s'); $('saves').value = read('v');
+    if (read('s') || read('v')) state.more = true;
+    addPost(); addPost(); addPost();
+    render();
+  })();
+  </script>
+</body>
+</html>
