@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/tools/shared/tools.css">
   <style>
     .er-seg { margin-top: 0; }
@@ -57,16 +57,16 @@
 </head>
 <body>
   <header class="t-top">
-    <a class="t-brand" href="/">FAST <b>ACCOUNTS</b></a>
-    <nav aria-label="Main"><a href="/tools/" aria-current="page">Tools</a></nav>
+    <a class="t-brand" href="/" aria-label="FastAccs home"><img src="/assets/fa-mark-white-transparent.png" alt="" width="34" height="36"><span>FAST ACCOUNTS</span></a>
+    <nav class="t-nav" aria-label="Main"><a href="/tools/">All tools</a></nav>
   </header>
 
   <main class="t-page">
     <p class="t-crumbs"><a href="/">FastAccs</a> / <a href="/tools/">Tools</a> / Engagement rate</p>
     <p class="t-eyebrow">Free tool</p>
     <h1 class="t-title">Engagement Rate Calculator</h1>
-    <p class="t-lede">See your engagement rate in seconds, and how it compares with the average account. No sign-up.</p>
-    <p class="t-private">Works on your device. Nothing you type is sent anywhere.</p>
+    <p class="t-lede">See your engagement rate and how it compares with the average account. No sign-up.</p>
+    <p class="t-private">Nothing you type leaves your device.</p>
 
     <div class="t-grid t-grid--2">
       <section class="t-card" aria-label="Your numbers">
@@ -79,8 +79,8 @@
         </label>
 
         <div class="t-seg er-modes" role="tablist" aria-label="How to enter your posts">
-          <button type="button" role="tab" aria-selected="true" data-mode="average">Average per post</button>
-          <button type="button" role="tab" aria-selected="false" data-mode="posts">Work it out from my posts</button>
+          <button type="button" role="tab" aria-selected="true" data-mode="average">My averages</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="posts">From my posts</button>
         </div>
 
         <div id="mode-average">
@@ -171,7 +171,7 @@
   <button type="button" class="er-peek" id="peek" aria-label="See your full result"><b id="peek-rate"></b><i id="peek-rating"></i><span>See result ↓</span></button>
   <div class="t-toast" id="toast" role="status"></div>
 
-  <footer class="t-foot"><span>© FastAccs</span><a href="/tools/">All free tools</a></footer>
+  <footer class="t-foot"><span>© FastAccs. Free tools, not affiliated with Instagram, TikTok, X, Meta or Google.</span><a href="/tools/">All free tools</a></footer>
 
   <script>
   (function () {
@@ -182,7 +182,7 @@
       facebook: { label: 'Facebook', short: 'Facebook', avg: 0.15, share: 'Shares', saves: false, save: 'Saves' }
     };
     var ORDER = ['instagram', 'tiktok', 'x', 'facebook'];
-    var RATING = { low: ['Low', '#ff5050'], average: ['Average', '#aaadff'], good: ['Good', '#05d471'], excellent: ['Excellent', '#eeff4e'] };
+    var RATING = { low: ['Low', '#ff625f'], average: ['Average', '#8d96ff'], good: ['Good', '#13d879'], excellent: ['Excellent', '#c7ff1f'] };
     var state = { platform: 'instagram', mode: 'average', more: false };
     var $ = function (id) { return document.getElementById(id); };
 

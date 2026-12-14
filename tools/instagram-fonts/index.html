@@ -16,10 +16,10 @@
   <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/tools/shared/tools.css">
   <style>
-    .fx-input { position: sticky; top: 64px; z-index: 20; margin-top: 20px; padding: 12px; border: 1px solid var(--border); border-radius: 20px; background: rgba(11, 15, 18, 0.96); backdrop-filter: blur(8px); }
+    .fx-input { position: sticky; top: 8px; z-index: 20; margin-top: 20px; padding: 12px; border: 1px solid var(--border); border-radius: 20px; background: rgba(5, 16, 11, 0.96); backdrop-filter: blur(8px); }
     .fx-input .t-textarea { min-height: 52px; font-size: 18px; }
     .fx-bar { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .fx-bar::-webkit-scrollbar { display: none; }
@@ -45,15 +45,15 @@
 </head>
 <body>
   <header class="t-top">
-    <a class="t-brand" href="/">FAST <b>ACCOUNTS</b></a>
-    <nav aria-label="Main"><a href="/tools/" aria-current="page">Tools</a></nav>
+    <a class="t-brand" href="/" aria-label="FastAccs home"><img src="/assets/fa-mark-white-transparent.png" alt="" width="34" height="36"><span>FAST ACCOUNTS</span></a>
+    <nav class="t-nav" aria-label="Main"><a href="/tools/">All tools</a></nav>
   </header>
 
   <main class="t-page">
     <p class="t-crumbs"><a href="/">FastAccs</a> / <a href="/tools/">Tools</a> / Instagram fonts</p>
     <p class="t-eyebrow">Free tool</p>
     <h1 class="t-title">Instagram Fonts</h1>
-    <p class="t-lede">Type once, then tap any style to copy it. Paste into your Instagram, TikTok or X bio, captions and name.</p>
+    <p class="t-lede">Type once, then tap a style to copy it. Works in Instagram, TikTok and X bios, captions and names.</p>
 
     <div class="fx-input">
       <label class="sr-only" for="text">Your text</label>
@@ -102,7 +102,7 @@
   </main>
 
   <div class="t-toast" id="toast" role="status"></div>
-  <footer class="t-foot"><span>© FastAccs</span><a href="/tools/">All free tools</a></footer>
+  <footer class="t-foot"><span>© FastAccs. Free tools, not affiliated with Instagram, TikTok, X, Meta or Google.</span><a href="/tools/">All free tools</a></footer>
 
   <script>
   (function () {
