@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X (Twitter) Shadowban Checker: Free 4-Step Test | FastAccs</title>
+  <meta name="description" content="Is X hiding your account? Check for a search ban, search suggestion ban, reply deboosting and restrictions in 4 quick tests, then see how to fix it.">
+  <link rel="canonical" href="https://fastaccs.com/tools/x-shadowban-check/">
+  <meta name="theme-color" content="#07090C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FastAccs">
+  <meta property="og:url" content="https://fastaccs.com/tools/x-shadowban-check/">
+  <meta property="og:title" content="X shadowban checker (free)">
+  <meta property="og:description" content="4 quick tests to see if X is hiding your account, and how to fix it.">
+  <meta property="og:image" content="https://fastaccs.com/assets/og/x-shadowban-check.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="X Shadowban Checker by FastAccs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fastaccs.com/assets/og/x-shadowban-check.jpg">
+  <link rel="icon" type="image/png" href="/assets/fa-mark-white-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/shared/tools.css">
+  <style>
+    .sb-handle { display: flex; align-items: center; gap: 0; }
+    .sb-at { display: grid; place-items: center; min-height: 58px; padding: 0 14px; border: 1px solid var(--border-2); border-right: 0; border-radius: 12px 0 0 12px; color: var(--dim); font-size: 22px; font-weight: 800; background: var(--field); }
+    .sb-handle .t-input { border-radius: 0 12px 12px 0; }
+    .sb-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+    .sb-step { border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .sb-step.is-done { border-color: color-mix(in srgb, var(--green) 35%, transparent); }
+    .sb-step-head { display: flex; align-items: baseline; gap: 10px; }
+    .sb-num { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 99px; font-size: 13px; font-weight: 900; color: var(--ink); background: var(--green); }
+    .sb-step h3 { font-size: 16px; font-weight: 800; }
+    .sb-step p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .sb-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--green); font-weight: 800; font-size: 14px; text-decoration: none; min-height: 32px; }
+    .sb-open[aria-disabled='true'] { color: var(--dim); pointer-events: none; }
+    .sb-answer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .sb-answer button { min-height: 44px; border-radius: 12px; border: 1px solid var(--border-2); background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0 8px; }
+    .sb-answer button:hover { color: var(--text); }
+    .sb-answer button[aria-pressed='true'].is-good { background: color-mix(in srgb, var(--green) 16%, transparent); border-color: var(--green); color: var(--text); }
+    .sb-answer button[aria-pressed='true'].is-bad { background: color-mix(in srgb, var(--red) 16%, transparent); border-color: var(--red); color: var(--text); }
+    .sb-status { font-size: clamp(30px, 7vw, 40px); font-weight: 900; line-height: 1.1; margin-top: 6px; }
+    .sb-status.is-good { color: var(--green); }
+    .sb-status.is-bad { color: var(--red); }
+    .sb-status.is-wait { color: var(--dim); }
+    .sb-progress { height: 6px; border-radius: 99px; background: var(--surface-2); margin-top: 14px; overflow: hidden; }
+    .sb-progress span { display: block; height: 100%; width: 0; background: var(--green); transition: width 0.2s ease; }
+    .sb-found { list-style: none; margin: 14px 0 0; padding: 0; text-align: left; display: grid; gap: 8px; }
+    .sb-found li { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+    .sb-found b { display: block; color: var(--text); font-size: 15px; }
+    .sb-fix { margin-top: 14px; text-align: left; }
+    .sb-fix h3 { font-size: 15px; font-weight: 800; }
+    .sb-fix ol { margin: 6px 0 0 18px; color: var(--muted); font-size: 14px; }
+    .sb-fix li { margin-top: 4px; }
+    @media (prefers-reduced-motion: reduce) { .sb-progress span { transition: none; } }
+    [hidden] { display: none !important; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"X Shadowban Checker","url":"https://fastaccs.com/tools/x-shadowban-check/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"FastAccs","url":"https://fastaccs.com/"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAccs","item":"https://fastaccs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://fastaccs.com/tools/"},{"@type":"ListItem","position":3,"name":"X Shadowban Checker","item":"https://fastaccs.com/tools/x-shadowban-check/"}]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"What is a shadowban on X?","acceptedAnswer":{"@type":"Answer","text":"It is when X quietly limits who sees your account without telling you: your posts stop showing in search, your name stops appearing in suggestions, or your replies get hidden."}},
+      {"@type":"Question","name":"How long does an X shadowban last?","acceptedAnswer":{"@type":"Answer","text":"Many limits lift by themselves within a few days once the activity that caused them stops. Repeated problems can take longer."}},
+      {"@type":"Question","name":"Why doesn't this checker test my account automatically?","acceptedAnswer":{"@type":"Answer","text":"Automatic checkers relied on parts of X that are now closed to the public, so most no longer give reliable answers. These four tests are the same checks done by hand, and they take about two minutes."}},
+      {"@type":"Question","name":"Do I need to give my password?","acceptedAnswer":{"@type":"Answer","text":"No. You only type your username, and it never leaves your device."}}
+    ]}
+  ]}
+  </script>
+  <script src="/assets/fa-ga4.js" defer></script>
+</head>
+<body>
+  <header class="t-top">
+    <a class="t-brand" href="/" aria-label="FastAccs home"><img src="/assets/fa-mark-white-transparent.png" alt="" width="34" height="36"><span>FAST ACCOUNTS</span></a>
+    <nav class="t-nav" aria-label="Main"><a href="/tools/">All tools</a></nav>
+  </header>
+
+  <main class="t-page">
+    <p class="t-crumbs"><a href="/">FastAccs</a> / <a href="/tools/">Tools</a> / X shadowban checker</p>
+    <p class="t-eyebrow">Free tool</p>
+    <h1 class="t-title">X Shadowban Checker</h1>
+    <p class="t-lede">Find out if X is hiding your account, in 4 quick tests. Run them from a second X account, or ask a friend.</p>
+    <p class="t-private">Nothing you type leaves your device. No password needed.</p>
+
+    <div class="t-grid t-grid--2">
+      <section class="t-card">
+        <label class="t-field" style="margin-top:0"><span class="t-label">Your X username</span>
+          <span class="sb-handle"><span class="sb-at" aria-hidden="true">@</span><input class="t-input t-input--big" id="handle" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname" aria-describedby="hint"></span>
+        </label>
+        <p class="t-hint" id="hint" style="margin-top:8px">Type it to unlock the test links.</p>
+        <ol class="sb-steps" id="steps"></ol>
+      </section>
+
+      <section class="t-card t-result t-sticky" aria-live="polite">
+        <h2 class="t-result-label">Result</h2>
+        <p class="sb-status is-wait" id="status">Answer the 4 tests</p>
+        <div class="sb-progress" aria-hidden="true"><span id="bar"></span></div>
+        <p class="t-dim" style="margin-top:8px" id="count">0 of 4 answered</p>
+        <ul class="sb-found" id="found" hidden></ul>
+        <div class="sb-fix" id="fix" hidden>
+          <h3>How to fix it</h3>
+          <ol>
+            <li>Stop posting links, mass following and repeated replies for 2 to 3 days.</li>
+            <li>Delete recent posts that look like spam: the same text again and again, or long rows of hashtags.</li>
+            <li>Confirm your email and phone number in Settings.</li>
+            <li>Turn off any automation or growth apps connected to your account.</li>
+            <li>Run these tests again in 3 days. If X shows a restriction notice, follow its steps or appeal in the X Help Center.</li>
+          </ol>
+        </div>
+        <button class="t-link t-link--quiet" type="button" id="reset" style="margin-top:12px" hidden>Start again</button>
+      </section>
+    </div>
+
+    <section class="t-plug" aria-label="From FastAccs">
+      <div>
+        <p class="t-plug-kicker">From FastAccs</p>
+        <h2>Need a fresh start on X?</h2>
+        <p>Get an aged or verified X account with history, or give your best posts a push once your reach is back.</p>
+      </div>
+      <div class="t-plug-links"><a class="t-btn" href="https://smm.fastaccs.com/platforms/x?utm_source=fastaccs_tools&amp;utm_medium=tool&amp;utm_campaign=x-shadowban-check">See X accounts</a><a class="t-btn t-btn--ghost" href="https://smm.fastaccs.com/services/x?utm_source=fastaccs_tools&amp;utm_medium=tool&amp;utm_campaign=x-shadowban-check">X boosting</a></div>
+    </section>
+
+    <section class="t-section t-prose">
+      <h2 class="t-h2">What a shadowban on X looks like</h2>
+      <ul>
+        <li><strong>Search ban:</strong> your posts don't show up when people search for them.</li>
+        <li><strong>Search suggestion ban:</strong> your account doesn't appear when someone starts typing your name.</li>
+        <li><strong>Reply deboosting:</strong> your replies are hidden behind "Show more replies" or "Show probable spam".</li>
+        <li><strong>Restriction:</strong> X shows a warning on your profile or limits what you can do.</li>
+      </ul>
+
+      <h2 class="t-h2">Why it happens</h2>
+      <p>X limits accounts that look like spam: lots of follows or replies in a short time, the same text posted again and again, too many links or hashtags, automation apps, or many people blocking and reporting you. New accounts are checked more strictly.</p>
+
+      <h2 class="t-h2">Questions</h2>
+      <dl class="t-faq">
+        <div><dt>What is a shadowban on X?</dt><dd>It is when X quietly limits who sees your account without telling you: your posts stop showing in search, your name stops appearing in suggestions, or your replies get hidden.</dd></div>
+        <div><dt>How long does an X shadowban last?</dt><dd>Many limits lift by themselves within a few days once the activity that caused them stops. Repeated problems can take longer.</dd></div>
+        <div><dt>Why doesn't this checker test my account automatically?</dt><dd>Automatic checkers relied on parts of X that are now closed to the public, so most no longer give reliable answers. These four tests are the same checks done by hand, and they take about two minutes.</dd></div>
+        <div><dt>Do I need to give my password?</dt><dd>No. You only type your username, and it never leaves your device.</dd></div>
+      </dl>
+
+      <h2 class="t-h2">More free tools</h2>
+      <div class="t-more">
+        <a href="/tools/engagement-rate-calculator/"><b>Engagement Rate</b><span>How your posts compare with the average</span></a>
+        <a href="/tools/character-counter/"><b>Character Counter</b><span>Check posts against each app's limit</span></a>
+        <a href="/tools/follower-growth-calculator/"><b>Follower Growth</b><span>When you'll hit your follower goal</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="t-foot"><span>© FastAccs. Free tools, not affiliated with Instagram, TikTok, X, Meta or Google.</span><a href="/tools/">All free tools</a></footer>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    // Each test: what to do, the link to open, and what a "bad" answer means.
+    var TESTS = [
+      { id: 'search', title: 'Search', ask: 'Do your recent posts show up?',
+        how: 'From another account, open this search. It lists your latest posts.',
+        link: function (h) { return 'https://x.com/search?q=' + encodeURIComponent('from:' + h) + '&src=typed_query&f=live'; },
+        good: 'Yes, they show', bad: 'No posts',
+        issue: 'Search ban likely', detail: 'Your posts are hidden from search.' },
+      { id: 'suggest', title: 'Search suggestions', ask: 'Does your account appear as you type?',
+        how: 'From another account, open X search and start typing your username.',
+        link: function () { return 'https://x.com/explore'; },
+        good: 'Yes, it appears', bad: 'It doesn’t',
+        issue: 'Search suggestion ban likely', detail: 'Your account is left out of search suggestions.' },
+      { id: 'replies', title: 'Replies', ask: 'Can people see your replies?',
+        how: 'From another account, open a post you replied to recently. Is your reply there, or under “Show more replies”?',
+        link: function (h) { return 'https://x.com/' + encodeURIComponent(h) + '/with_replies'; },
+        good: 'Yes, it shows', bad: 'It’s hidden',
+        issue: 'Reply deboosting likely', detail: 'Your replies are pushed down or hidden.' },
+      { id: 'profile', title: 'Profile', ask: 'Does your profile look normal?',
+        how: 'From another account, open your profile. Look for a warning or a missing posts list.',
+        link: function (h) { return 'https://x.com/' + encodeURIComponent(h); },
+        good: 'Yes, normal', bad: 'Warning shown',
+        issue: 'Account restricted', detail: 'X is showing a warning or limiting your account.' }
+    ];
+    var answers = {};
+    var steps = $('steps');
+    steps.innerHTML = TESTS.map(function (t, i) {
+      return '<li class="sb-step" id="step-' + t.id + '"><div class="sb-step-head"><span class="sb-num">' + (i + 1) + '</span><h3>' + t.title + ': ' + t.ask + '</h3></div>' +
+        '<p>' + t.how + '</p>' +
+        '<a class="sb-open" id="open-' + t.id + '" target="_blank" rel="noopener" aria-disabled="true">Open test ↗</a>' +
+        '<div class="sb-answer" role="group" aria-label="' + t.title + ' answer">' +
+        '<button type="button" class="is-good" data-test="' + t.id + '" data-value="good" aria-pressed="false">' + t.good + '</button>' +
+        '<button type="button" class="is-bad" data-test="' + t.id + '" data-value="bad" aria-pressed="false">' + t.bad + '</button></div></li>';
+    }).join('');
+
+    function cleanHandle(raw) {
+      var v = String(raw || '').trim();
+      var m = v.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})/i);
+      if (m) v = m[1];
+      return v.replace(/^@+/, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 15);
+    }
+    function updateLinks() {
+      var h = cleanHandle($('handle').value);
+      TESTS.forEach(function (t) {
+        var a = $('open-' + t.id);
+        if (h) { a.href = t.link(h); a.setAttribute('aria-disabled', 'false'); }
+        else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+      });
+      $('hint').textContent = h ? 'Testing @' + h + '. Open each test from another account.' : 'Type it to unlock the test links.';
+    }
+    function render() {
+      var done = TESTS.filter(function (t) { return answers[t.id]; });
+      var bad = TESTS.filter(function (t) { return answers[t.id] === 'bad'; });
+      TESTS.forEach(function (t) {
+        $('step-' + t.id).classList.toggle('is-done', !!answers[t.id]);
+        steps.querySelectorAll('[data-test="' + t.id + '"]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(answers[t.id] === b.getAttribute('data-value')));
+        });
+      });
+      $('bar').style.width = (done.length / TESTS.length) * 100 + '%';
+      $('count').textContent = done.length + ' of ' + TESTS.length + ' answered';
+      var status = $('status');
+      status.classList.remove('is-good', 'is-bad', 'is-wait');
+      var found = $('found');
+      if (bad.length) {
+        status.textContent = bad.length === 1 ? bad[0].issue : bad.length + ' limits found';
+        status.classList.add('is-bad');
+        found.innerHTML = bad.map(function (t) { return '<li><b>' + t.issue + '</b>' + t.detail + '</li>'; }).join('');
+        found.hidden = false; $('fix').hidden = false;
+      } else if (done.length === TESTS.length) {
+        status.textContent = 'No sign of a shadowban';
+        status.classList.add('is-good');
+        found.innerHTML = '<li><b>All 4 tests look normal</b>If reach still feels low, it is more likely your posts than a ban. Try stronger first lines and post when your followers are online.</li>';
+        found.hidden = false; $('fix').hidden = true;
+      } else {
+        status.textContent = 'Answer the 4 tests';
+        status.classList.add('is-wait');
+        found.hidden = true; $('fix').hidden = true;
+      }
+      $('reset').hidden = done.length === 0;
+    }
+    steps.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-test]');
+      if (!b) return;
+      var id = b.getAttribute('data-test'), v = b.getAttribute('data-value');
+      answers[id] = answers[id] === v ? undefined : v;
+      render();
+    });
+    $('handle').addEventListener('input', updateLinks);
+    // A pasted profile link or "@name" is tidied to just the username once they leave the box.
+    $('handle').addEventListener('change', function () { $('handle').value = cleanHandle($('handle').value); updateLinks(); });
+    $('reset').addEventListener('click', function () { answers = {}; render(); });
+    updateLinks(); render();
+  })();
+  </script>
+</body>
+</html>
