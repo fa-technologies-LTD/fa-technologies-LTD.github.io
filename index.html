@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FastAccs | Buy Accounts or Send Gifts</title>
-  <meta name="description" content="Choose the FastAccs service you need today: buy social media accounts and growth services, or send gifts and deliveries with FA Logistics.">
+  <meta name="description" content="Buy accounts and growth services with FastAccs SMM. Send gifts from Nigeria or order flowers, meals and more near the recipient with FA Worldwide Gifting.">
   <meta name="theme-color" content="#0a1710">
   <link rel="canonical" href="https://fastaccs.com/">
 
@@ -12,14 +12,14 @@
   <meta property="og:url" content="https://fastaccs.com/">
   <meta property="og:site_name" content="FastAccs">
   <meta property="og:title" content="FastAccs | Buy Accounts or Send Gifts">
-  <meta property="og:description" content="Buy social media accounts or send gifts and deliveries through FastAccs services.">
+  <meta property="og:description" content="Explore social media services or send a gift abroad with FastAccounts.">
   <meta property="og:image" content="https://fastaccs.com/assets/fa-logo-green-black-bg.png">
   <meta property="og:image:width" content="898">
   <meta property="og:image:height" content="898">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="FastAccs | Buy Accounts or Send Gifts">
-  <meta name="twitter:description" content="Choose FastAccs SMM for accounts and growth. Choose FA Logistics for gifts and deliveries.">
+  <meta name="twitter:description" content="Choose FastAccs SMM for accounts and growth. Send gifts abroad with FA Worldwide Gifting.">
   <meta name="twitter:image" content="https://fastaccs.com/assets/fa-logo-green-black-bg.png">
 
   <link rel="icon" type="image/png" href="assets/fa-mark-white-transparent.png">
@@ -562,14 +562,17 @@
       .support-band .btn { width: 100%; }
     }
 
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .mobile-menu:not([hidden]) { display: grid; gap: 4px; }
+    }
+
     @media (max-width: 560px) {
       .shell { width: min(100% - 24px, 1160px); padding-top: 18px; }
       .topbar { align-items: center; margin-bottom: 28px; }
       .brand-lockup img { width: 33px; height: 35px; }
       .brand-lockup span { font-size: 15px; }
-      .nav { display: none; }
-      .menu-toggle { display: inline-flex; }
-      .mobile-menu:not([hidden]) { display: grid; gap: 4px; }
       h1 { font-size: clamp(42px, 15vw, 68px); }
       .lead { font-size: 15px; }
       .cta-row .btn { width: 100%; }
@@ -590,7 +593,7 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="https://smm.fastaccs.com/">Accounts</a>
-        <a href="https://gifting.fastaccs.com/">Deliveries</a>
+        <a data-gift-link="desktop_menu" href="https://gifting.fastaccs.com/">Send gifts abroad</a>
         <a href="https://wa.link/fast_accounts" target="_blank" rel="noopener noreferrer">Support</a>
       </nav>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-toggle>
@@ -598,7 +601,7 @@
       </button>
       <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile primary" hidden data-mobile-menu>
         <a href="https://smm.fastaccs.com/">Accounts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-        <a href="https://gifting.fastaccs.com/">Deliveries <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a data-gift-link="mobile_menu" href="https://gifting.fastaccs.com/">Send gifts abroad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         <a href="https://wa.link/fast_accounts" target="_blank" rel="noopener noreferrer">Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </nav>
     </header>
@@ -610,15 +613,15 @@
           Choose your service
         </div>
         <h1 id="page-title">Buy accounts. <span>Send gifts.</span></h1>
-        <p class="lead">Use FastAccs SMM for social media accounts and growth services. Use FA Logistics for gifts, food, flowers, and surprise deliveries.</p>
+        <p class="lead">Explore social media accounts and growth services with FastAccs SMM, or send a gift abroad with FA Worldwide Gifting.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://smm.fastaccs.com/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M17 17H6V3H4"/><path d="m6 5 14 1-1 7H6"/></svg>
             Explore Accounts &amp; Growth
           </a>
-          <a class="btn btn-secondary" href="https://gifting.fastaccs.com/">
+          <a class="btn btn-secondary" data-gift-link="hero" href="https://gifting.fastaccs.com/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>
-            Order Gifts & Delivery
+            Send gifts abroad
           </a>
         </div>
       </div>
@@ -636,15 +639,15 @@
           </div>
         </a>
 
-        <a class="service-card" href="https://gifting.fastaccs.com/" aria-label="Open FA Logistics">
+        <a class="service-card" data-gift-link="service_card" href="https://gifting.fastaccs.com/" aria-label="Explore FA Worldwide Gifting">
           <div class="icon-badge" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>
           </div>
           <div>
-            <div class="service-kicker">FA Logistics</div>
-            <h2>Send Gifts & Deliveries Worldwide</h2>
-            <p>Order gifts, flowers, meals, and surprise packages worldwide. We curate trusted local vendors and make sure your love is delivered with care across 100+ countries.</p>
-            <span class="service-action">Order gifts & delivery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <div class="service-kicker">FA Worldwide Gifting</div>
+            <h2>Send gifts worldwide</h2>
+            <p>Ship a gift from Nigeria or let us find flowers, a watch or a favourite meal near your loved one. Ask for the price on WhatsApp.</p>
+            <span class="service-action">Browse gifts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
@@ -661,7 +664,7 @@
       </div>
       <div class="trust-card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg>
-        <div><strong>Proven delivery</strong><span><a href="https://gifting.fastaccs.com/about.html#social-proof">1,000+ gifts delivered</a> in over 100 countries.</span></div>
+        <div><strong>Proven delivery</strong><span><a data-gift-link="delivery_proof" href="https://gifting.fastaccs.com/about.html#social-proof">1,000+ gifts delivered</a> in over 100 countries.</span></div>
       </div>
     </section>
 

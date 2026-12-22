@@ -121,6 +121,17 @@
       return;
     }
 
+    if (url.hostname === "gifting.fastaccs.com") {
+      track("logistics_entry_click", {
+        destination_host: url.hostname,
+        link_position: link.getAttribute("data-gift-link") || "other",
+        link_url: url.origin + url.pathname,
+        page_path: window.location.pathname,
+        page_location: window.location.origin + window.location.pathname,
+      });
+      return;
+    }
+
     if (url.pathname.indexOf("/logistics") === 0) {
       track("logistics_entry_click", params);
       return;
