@@ -143,6 +143,53 @@
       margin-top: 14px;
     }
 
+    /* ── Recent suggestions ── */
+    .recent {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .recent[hidden], .recent-note[hidden] { display: none; }
+    .recent-label {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .recent-chip {
+      max-width: 100%;
+      min-height: 32px;
+      padding: 0 11px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: pre;
+      background: rgba(5,212,113,0.07);
+      border: 1px solid rgba(5,212,113,0.22);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .recent-chip:hover { border-color: var(--green); background: rgba(5,212,113,0.14); }
+    .recent-chip:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .recent-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+    .link-btn {
+      padding: 4px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
     /* ── Buttons ── */
     .btn-row {
       display: grid;
@@ -293,15 +340,18 @@
     <div class="card">
       <label class="field-label">Paste Links — one per line</label>
       <textarea id="input" placeholder="https://instagram.com/username&#10;https://instagram.com/another&#10;https://example.com/page" spellcheck="false"></textarea>
+      <div class="recent" id="recentLinks" role="group" aria-label="Recent links" hidden></div>
 
       <div class="prefix-suffix-row">
         <div>
           <label class="field-label">Prefix</label>
           <input type="text" id="prefix" placeholder="e.g. 821|">
+          <div class="recent" id="recentPrefix" role="group" aria-label="Recent prefixes" hidden></div>
         </div>
         <div>
           <label class="field-label">Suffix</label>
           <input type="text" id="suffix" placeholder="e.g. |509">
+          <div class="recent" id="recentSuffix" role="group" aria-label="Recent suffixes" hidden></div>
         </div>
       </div>
 
@@ -309,6 +359,7 @@
         <button class="btn btn-primary" id="formatBtn">Format Links</button>
         <button class="btn btn-secondary" id="clearBtn">Clear All</button>
       </div>
+      <p class="recent-note" id="recentNote" hidden>Recent inputs are saved in this browser only. <button class="link-btn" type="button" id="forgetBtn">Forget them</button></p>
     </div>
 
     <!-- Output card -->
@@ -352,6 +403,86 @@
 
     let formattedLinks = [];
 
+    // ── Recent inputs (this browser only) ──
+    const RECENT_KEY = 'batchprep:recent';
+    const RECENT = {
+      links:  { el: inputEl,  box: document.getElementById('recentLinks'),  keep: 5,  show: 3 },
+      prefix: { el: prefixEl, box: document.getElementById('recentPrefix'), keep: 20, show: 5 },
+      suffix: { el: suffixEl, box: document.getElementById('recentSuffix'), keep: 20, show: 5 }
+    };
+    const recentNote = document.getElementById('recentNote');
+
+    function loadRecent() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(RECENT_KEY)); } catch { /* blocked or damaged: start empty */ }
+      const recent = {};
+      for (const field of Object.keys(RECENT)) {
+        const list = saved && saved[field];
+        recent[field] = Array.isArray(list) ? list.filter(v => typeof v === 'string' && v) : [];
+      }
+      return recent;
+    }
+
+    // Called only when a batch is actually used, so half-typed values are never saved.
+    function rememberInputs() {
+      if (!formattedLinks.length) return;
+      const recent = loadRecent();
+      for (const [field, { el, keep }] of Object.entries(RECENT)) {
+        const value = field === 'links' ? el.value.trim() : el.value;
+        if (value.trim()) recent[field] = [value, ...recent[field].filter(v => v !== value)].slice(0, keep);
+      }
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch { /* full or blocked: the tool still works */ }
+      renderRecent();
+    }
+
+    function forgetRecent() {
+      try { localStorage.removeItem(RECENT_KEY); } catch { /* nothing saved */ }
+      renderRecent();
+      showToast('Recent inputs forgotten', 'success');
+    }
+
+    function describeLinks(value) {
+      const lines = value.split('\n').map(l => l.trim()).filter(Boolean);
+      const first = lines[0].replace(/^https?:\/\/(www\.)?/i, '');
+      return lines.length > 1 ? `${first} +${lines.length - 1} more` : first;
+    }
+
+    function renderRecent() {
+      const recent = loadRecent();
+      for (const [field, { el, box, show }] of Object.entries(RECENT)) {
+        const typed = el.value;
+        // Links are offered only while the box is empty, so a tap never wipes a fresh paste.
+        const matches = field === 'links'
+          ? (typed.trim() ? [] : recent.links)
+          : recent[field].filter(v => v !== typed && v.toLowerCase().includes(typed.toLowerCase()));
+
+        const label = document.createElement('span');
+        label.className = 'recent-label';
+        label.textContent = 'Recent:';
+        box.replaceChildren(label, ...matches.slice(0, show).map(value => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'recent-chip';
+          chip.textContent = field === 'links' ? describeLinks(value) : value;
+          chip.title = field === 'links' ? 'Use these links again' : 'Use again';
+          chip.addEventListener('click', () => { el.value = value; updateOutput(); });
+          return chip;
+        }));
+        box.hidden = matches.length === 0;
+      }
+      recentNote.hidden = !Object.values(recent).some(list => list.length);
+    }
+
+    function updateOutput() {
+      formatLinks();
+      renderRecent();
+    }
+
+    function useBatch() {
+      updateOutput();
+      rememberInputs();
+    }
+
     function formatLinks() {
       const raw = inputEl.value.trim();
       if (!raw) {
@@ -379,11 +510,13 @@
       outputEl.textContent = '(formatted links will appear here)';
       countEl.textContent = '0 links';
       formattedLinks = [];
+      renderRecent();
       inputEl.focus();
     }
 
     function copyOutput() {
       if (!formattedLinks.length) { showToast('Nothing to copy', 'error'); return; }
+      rememberInputs();
       navigator.clipboard.writeText(formattedLinks.join('\n'))
         .then(() => showToast('Copied to clipboard!', 'success'))
         .catch(() => showToast('Copy failed', 'error'));
@@ -391,6 +524,7 @@
 
     function downloadOutput() {
       if (!formattedLinks.length) { showToast('Nothing to download', 'error'); return; }
+      rememberInputs();
       const blob = new Blob([formattedLinks.join('\n')], { type: 'text/plain' });
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
@@ -409,20 +543,23 @@
       toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 2200);
     }
 
-    formatBtn.addEventListener('click', formatLinks);
+    formatBtn.addEventListener('click', useBatch);
     clearBtn.addEventListener('click', clearAll);
     copyBtn.addEventListener('click', copyOutput);
     downloadBtn.addEventListener('click', downloadOutput);
+    outputEl.addEventListener('copy', rememberInputs);
+    document.getElementById('forgetBtn').addEventListener('click', forgetRecent);
 
-    inputEl.addEventListener('input', formatLinks);
-    prefixEl.addEventListener('input', formatLinks);
-    suffixEl.addEventListener('input', formatLinks);
+    inputEl.addEventListener('input', updateOutput);
+    prefixEl.addEventListener('input', updateOutput);
+    suffixEl.addEventListener('input', updateOutput);
 
     document.addEventListener('keydown', e => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); formatLinks(); }
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); useBatch(); }
       if ((e.metaKey || e.ctrlKey) && e.key === 'k')     { e.preventDefault(); clearAll(); }
     });
 
+    renderRecent();
     inputEl.focus();
   </script>
 </body>
