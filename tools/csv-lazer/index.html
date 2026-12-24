@@ -1593,6 +1593,10 @@
                     if (parts[0] && !reserved.has(parts[0].toLowerCase())) add(parts[0]);
                 } else if (platform === 'tiktok') {
                     if (parts[0]?.startsWith('@')) add(parts[0]);
+                } else if (platform === 'snapchat') {
+                    // Profiles are /@name or /add/name; /t/, /p/ and /spotlight/ are not usernames.
+                    if (parts[0]?.startsWith('@')) add(parts[0]);
+                    else if (parts[0]?.toLowerCase() === 'add' && parts[1]) add(parts[1]);
                 } else if (platform === 'facebook') {
                     const id = url.searchParams.get('id');
                     if (id) add(id);
@@ -2122,6 +2126,7 @@
             if (isDomain('instagram.com')) return 'instagram';
             if (isDomain('linkedin.com')) return 'linkedin';
             if (isDomain('reddit.com')) return 'reddit';
+            if (isDomain('snapchat.com')) return 'snapchat';
             if (isDomain('youtube.com') || isDomain('youtu.be')) return 'youtube';
             return null;
         }

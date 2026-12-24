@@ -613,13 +613,14 @@ function generateSocialLinks(platform) {
     instagram: 'https://instagram.com/',
     facebook: 'https://facebook.com/',
     tiktok: 'https://tiktok.com/@',
+    snapchat: 'https://www.snapchat.com/@',
     linkedin: 'https://linkedin.com/in/'
   };
 
   const base = urls[platform];
   if (!base) return;
 
-  const links = usernames.map(u => `${base}${u}`);
+  const links = usernames.map(u => `${base}${u.replace(/^@+/, '')}`);
   let out = outputText;
   if (!out.endsWith('\n\n')) out += '\n\n';
   out += `--- Profile Links: ${platform.toUpperCase()} ---\n`;
@@ -637,7 +638,7 @@ function updateSocialButtonStates() {
   const hasUsernames = /username\s*:/i.test(outputText) ||
                        (inputText.trim() && /[:;|,]/.test(inputText));
 
-  const buttons = { btnX: 'x', btnInstagram: 'instagram', btnFacebook: 'facebook', btnTiktok: 'tiktok', btnLinkedin: 'linkedin' };
+  const buttons = { btnX: 'x', btnInstagram: 'instagram', btnFacebook: 'facebook', btnTiktok: 'tiktok', btnSnapchat: 'snapchat', btnLinkedin: 'linkedin' };
 
   Object.entries(buttons).forEach(([id, plat]) => {
     const btn = document.getElementById(id);

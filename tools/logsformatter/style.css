@@ -340,38 +340,74 @@ textarea#output {
 
 .toggle-sm span { font-size: 12px; }
 
-.social-row {
-  display: flex;
-  gap: 6px;
+.social-links {
+  flex: 1 1 100%;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
-.btn-icon {
-  width: 36px;
-  height: 36px;
+.social-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.social-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* --brand is the logo colour, lightened where the official one is too dark to read here */
+.social-btn {
+  --brand: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--bg-card);
-  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-  display: grid;
-  place-items: center;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
   touch-action: manipulation;
 }
 
-.btn-icon:hover:not(:disabled) {
-  border-color: var(--sage);
-  background: rgba(74, 155, 127, 0.1);
+.social-btn svg { flex: none; color: var(--brand); }
+
+.social-btn[data-platform="instagram"] { --brand: #F0597A; }
+.social-btn[data-platform="facebook"]  { --brand: #4A93FF; }
+.social-btn[data-platform="snapchat"]  { --brand: #FFFC00; }
+.social-btn[data-platform="linkedin"]  { --brand: #4C9FE8; }
+
+.social-btn:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--white);
 }
 
-.btn-icon:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
+.social-btn:focus-visible {
+  outline: 2px solid var(--sage-light);
+  outline-offset: 2px;
 }
 
-.btn-icon.active {
-  background: var(--sage);
-  border-color: var(--sage);
+.social-btn:disabled { cursor: not-allowed; color: var(--text-dim); }
+.social-btn:disabled svg { color: var(--text-dim); }
+
+.social-btn.active {
+  border-color: var(--brand);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
 }
 
 /* ── Settings (collapsible) ─────────────────── */

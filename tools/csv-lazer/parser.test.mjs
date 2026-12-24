@@ -307,6 +307,8 @@ test('extracts only the canonical identity segment for every supported profile p
         ['https://x.com/sample_x', 'sample_x'],
         ['https://instagram.com/sample_ig/', 'sample_ig'],
         ['https://www.tiktok.com/@sample_tt', 'sample_tt'],
+        ['https://www.snapchat.com/@sample_snap', 'sample_snap'],
+        ['https://www.snapchat.com/add/sample_snap', 'sample_snap'],
         ['https://facebook.com/sample_fb', 'sample_fb'],
         ['https://linkedin.com/in/sample_li', 'sample_li'],
         ['https://reddit.com/user/sample_reddit', 'sample_reddit'],
@@ -318,6 +320,36 @@ test('extracts only the canonical identity segment for every supported profile p
         assert.deepEqual(result.integrityErrors, [], link);
         assert.equal(result.accounts[0].profile_link, link, link);
     }
+});
+
+test('parses a Snapchat account with a www.snapchat.com/@name link without warnings', () => {
+    const result = parse(`
+https://www.snapchat.com/@synthetic_snap
+
+username: synthetic_snap
+password: account-secret
+email: primary@example.test
+email-password: primary-mail-secret
+bkup-email: recovery@example.test
+    `);
+
+    assert.deepEqual(result.warnings, []);
+    assert.deepEqual(result.integrityErrors, []);
+    assert.deepEqual(result.accounts, [{
+        username: 'synthetic_snap',
+        password: 'account-secret',
+        email: 'primary@example.test',
+        email_password: 'primary-mail-secret',
+        backup_email: 'recovery@example.test',
+        profile_link: 'https://www.snapchat.com/@synthetic_snap'
+    }]);
+});
+
+test('blocks a Snapchat link that belongs to a different username', () => {
+    const result = parse(`https://www.snapchat.com/@someone_else\n\nusername: synthetic_snap\npassword: sample-secret`);
+
+    assert.equal(result.accounts[0].profile_link, '');
+    assert.equal(result.integrityErrors.some(error => error.startsWith('E203:')), true);
 });
 
 test('does not treat reserved route words as profile identities', () => {
@@ -335,6 +367,8 @@ password: sample-secret
 test('requires exact supported hostnames instead of substring domain matches', () => {
     assert.equal(detectPlatform('https://x.com/sample'), 'twitter');
     assert.equal(detectPlatform('https://mobile.twitter.com/sample'), 'twitter');
+    assert.equal(detectPlatform('https://www.snapchat.com/@sample'), 'snapchat');
+    assert.equal(detectPlatform('https://notsnapchat.com/@sample'), null);
     assert.equal(detectPlatform('https://notx.com/sample'), null);
     assert.equal(detectPlatform('https://instagram.com.evil.test/sample'), null);
     assert.equal(detectPlatform('https://fakeyoutube.com/sample'), null);
